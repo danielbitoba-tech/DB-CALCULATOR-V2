@@ -5,205 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial;margin:0;background:#000;color:#fff;min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#111;border-bottom:1px solid #333}
+body{font-family:Arial;margin:0;background:#fff;color:#000}
+body.dark{background:#111;color:#fff}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
 header b{font-size:18px}
-header button{background:#222;color:#fff;border:1px solid #444;padding:8px 12px;border-radius:20px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#111}
-.tabs button{border:none;background:#222;color:#fff;padding:10px 16px;border-radius:20px;white-space:nowrap;font-size:14px}
-.tabs button.active{background:#00c853;color:#000;font-weight:bold}
-.panel{display:none;padding:14px;max-width:480px;margin:0 auto}
+header button{background:#222;color:#fff;border:none;padding:8px 12px;border-radius:20px;font-size:16px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 12px}
+.tabs button{border:none;background:#eee;color:#000;padding:10px 16px;border-radius:20px;white-space:nowrap;font-size:14px;font-weight:bold}
+body.dark .tabs button{background:#222;color:#fff}
+.tabs button.active{background:#4CAF50;color:#fff}
+.panel{display:none;padding:10px 14px;max-width:480px;margin:0 auto}
 .panel.active{display:block}
-#display{width:100%;font-size:52px;text-align:right;padding:16px 10px;background:#000;color:#fff;border:none;outline:none}
-#historyLine{font-size:14px;text-align:right;color:#aaa;min-height:20px;padding:0 10px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
-.btn{border:none;border-radius:50%;height:66px;font-size:22px;background:#333;color:#fff}
-.btn:active{transform:scale(.95)}
-.btn-num{background:#2a2a2a}
-.btn-op{background:#ff9f0a;color:#fff}
-.btn-clear{background:#555}
-.btn-equal{background:#00c853;color:#000;font-weight:bold}
-.btn-sci{background:#1e3a2a;font-size:16px}
-.small{font-size:13px;color:#aaa;text-align:center;margin-top:14px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #222}
-select,input[type=number]{width:100%;padding:14px;font-size:18px;background:#222;color:#fff;border:1px solid #444;border-radius:12px;outline:none}
-label{font-size:14px;color:#ccc}
-.big{font-size:28px;text-align:right;word-break:break-all}
-.catRow{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
-.catRow button{border:none;background:#222;color:#fff;padding:10px 14px;border-radius:20px;white-space:nowrap}
-.catRow button.active{background:#00c853;color:#000;font-weight:bold}
-/* --- YOUR FIX: BIG SPACE FOR CONVERTER INPUT --- */
-#convInput{
-  width:100% !important;
-  font-size:32px !important;
-  padding:20px 14px !important;
-  margin-top:22px !important;
-  margin-bottom:22px !important;
-  background:#1a1a1a !important;
-  color:#fff;
-  border-radius:16px !important;
-  border:1px solid #555 !important;
-  text-align:right;
-}
-#convResult{
-  margin-top:26px !important;
-  padding:20px 12px !important;
-  min-height:70px;
-  background:#111;
-  border-radius:14px;
-  font-size:30px !important;
-}
-.conv-space{height:22px}
-input[type=number]{margin-top:10px;margin-bottom:10px}
-</style>
-</head>
-<body>
-
-<header><b>DB CALCULATOR V2</b><button onclick="toggleMode()">🌙 / ☀️</button></header>
-
-<div class="tabs">
-<button onclick="showTab('calc')" id="tCalc" class="active">Calc</button>
-<button onclick="showTab('sci')" id="tSci">Scientific</button>
-<button onclick="showTab('history')" id="tHist">History</button>
-<button onclick="showTab('converter')" id="tConv">Converter</button>
-<button onclick="showTab('currency')" id="tCurr">Currency</button>
-<button onclick="showTab('tip')" id="tTip">Tip</button>
-</div>
-
-<!-- CALC -->
-<div id="panelCalc" class="panel active">
-<div id="historyLine"></div>
-<input id="display" readonly value="0">
-<div class="grid">
-<button class="btn btn-clear" onclick="clr()">C</button>
-<button class="btn btn-clear" onclick="bracket()">( )</button>
-<button class="btn btn-clear" onclick="add('%')">%</button>
-<button class="btn btn-op" onclick="add('/')">÷</button>
-<button class="btn btn-num" onclick="add('7')">7</button>
-<button class="btn btn-num" onclick="add('8')">8</button>
-<button class="btn btn-num" onclick="add('9')">9</button>
-<button class="btn btn-op" onclick="add('*')">×</button>
-<button class="btn btn-num" onclick="add('4')">4</button>
-<button class="btn btn-num" onclick="add('5')">5</button>
-<button class="btn btn-num" onclick="add('6')">6</button>
-<button class="btn btn-op" onclick="add('-')">−</button>
-<button class="btn btn-num" onclick="add('1')">1</button>
-<button class="btn btn-num" onclick="add('2')">2</button>
-<button class="btn btn-num" onclick="add('3')">3</button>
-<button class="btn btn-op" onclick="add('+')">+</button>
-<button class="btn btn-num" onclick="neg()">+/-</button>
-<button class="btn btn-num" onclick="add('0')">0</button>
-<button class="btn btn-num" onclick="add('.')">.</button>
-<button class="btn btn-equal" onclick="calc()">=</button>
-</div>
-<button onclick="back()" style="width:100%;margin-top:12px;padding:12px;background:#222;color:#fff;border:none;border-radius:12px">⌫ Backspace</button>
-<p class="small">Try: (7+3) x 2 = 20 | sin(0.5) | √(9)</p>
-</div>
-
-<!-- SCIENTIFIC -->
-<div id="panelSci" class="panel">
-<h3>Scientific</h3>
-<div class="grid">
-<button class="btn btn-sci" onclick="add('Math.sin(')">sin</button>
-<button class="btn btn-sci" onclick="add('Math.cos(')">cos</button>
-<button class="btn btn-sci" onclick="add('Math.tan(')">tan</button>
-<button class="btn btn-sci" onclick="add('Math.sqrt(')">√</button>
-<button class="btn btn-sci" onclick="add('**2')">x²</button>
-<button class="btn btn-sci" onclick="add('**')">x^y</button>
-<button class="btn btn-sci" onclick="add('Math.PI')">π</button>
-<button class="btn btn-sci" onclick="add('Math.log10(')">log</button>
-<button class="btn btn-sci" onclick="add('Math.log(')">ln</button>
-<button class="btn btn-sci" onclick="add('!')">!</button>
-<button class="btn btn-sci" onclick="add('Math.exp(')">eˣ</button>
-<button class="btn btn-sci" onclick="add('%')">%</button>
-</div>
-<p class="small">Calculator - like Samsung</p>
-</div>
-
-<!-- HISTORY -->
-<div id="panelHistory" class="panel">
-<h3>History</h3>
-<div id="histList"></div>
-<button onclick="clearHist()" style="width:100%;padding:12px;background:#ff3b30;color:#fff;border:none;border-radius:12px;margin-top:12px">Clear History</button>
-</div>
-
-<!-- CONVERTER -->
-<div id="panelConverter" class="panel">
-<h3>Unit Converter</h3>
-<div id="catRow" class="catRow"></div>
-
-<label>From</label>
-<select id="fromUnit" onchange="doConv()"></select>
-
-<!-- BIG SPACE + BIG INPUT TO TYPE NUMBER -->
-<div class="conv-space"></div>
-<input id="convInput" type="number" value="1" oninput="doConv()" placeholder="Type number here">
-<div class="conv-space"></div>
-
-<label>To</label>
-<select id="toUnit" onchange="doConv()"></select>
-
-<!-- BIG SPACE FOR RESULT -->
-<h2 id="convResult" class="big"></h2>
-<p class="small">Example: 1 Acre = 4,046.86 m² | 1 in = 2.54 cm</p>
-</div>
-
-<!-- CURRENCY -->
-<div id="panelCurrency" class="panel">
-<h3>Currency Converter</h3>
-<p class="small">Rates are examples - change am for your own rate</p>
-<label>Amount</label>
-<input id="curInput" type="number" value="100" oninput="doCurr()">
-<div style="height:12px"></div>
-<label>From</label>
-<select id="curFrom" onchange="doCurr()"><option>GHS</option><option>USD</option><option>EUR</option><option>GBP</option><option>NGN</option></select>
-<div style="height:12px"></div>
-<label>To</label>
-<select id="curTo" onchange="doCurr()"><option>USD</option><option>GHS</option><option>EUR</option><option>GBP</option><option>NGN</option></select>
-<h2 id="curResult" class="big"></h2>
-</div>
-
-<!-- TIP -->
-<div id="panelTip" class="panel">
-<h3>Tip Calculator - like Samsung</h3>
-<label>Subtotal</label>
-<input id="tipSub" type="number" value="100" oninput="doTip()">
-<label>Tip %</label>
-<input id="tipPct" type="number" value="15" oninput="doTip()">
-<label>People</label>
-<input id="tipPeople" type="number" value="1" oninput="doTip()">
-<div class="row"><span>Tip amount</span><b id="tipAmt">0</b></div>
-<div class="row"><span>Total</span><b id="tipTotal">0</b></div>
-<div class="row"><span>Each</span><b id="tipEach">0</b></div>
-</div>
-
-<p class="small">DB CALCULATOR V2 | Made by Daniel Bitoba</p>
-
-<script>
-let curCat='Area';
-let units={
-'Area':{'Acres (ac)':4046.8564224,'Ares (a)':100,'Hectares (ha)':10000,'Square centimetres (cm²)':0.0001,'Square feet (ft²)':0.09290304,'Square inches (in²)':0.00064516,'Square metres (m²)':1},
-'Length':{'Millimetres (mm)':0.001,'Centimetres (cm)':0.01,'Metres (m)':1,'Kilometres (km)':1000,'Inches (in)':0.0254,'Feet (ft)':0.3048,'Yards (yd)':0.9144,'Miles (mi)':1609.344,'Nautical miles (NM)':1852,'Mils (mil)':0.0000254},
-'Temperature':{'Celsius (°C)':1,'Fahrenheit (°F)':1,'Kelvin (K)':1},
-'Volume':{'UK gallons (gal)':4.54609,'US gallons (gal)':3.785411784,'Litres (L)':1,'Millilitres (mL)':0.001,'Cubic centimetres (cc) (cm³)':0.001,'Cubic metres (m³)':1000,'Cubic inches (in³)':0.016387064,'Cubic feet (ft³)':28.316846592},
-'Mass':{'Grams (g)':0.001,'Kilogrammes (kg)':1,'Tonnes (t)':1000,'Ounces (oz)':0.028349523125,'Pounds (lb)':0.45359237,'Stones (st)':6.35029318},
-'Data':{'Bits (bit)':0.125,'Bytes (B)':1,'Kilobytes (KB)':1000,'Kibibytes (KiB)':1024,'Megabytes (MB)':1000000,'Mebibytes (MiB)':1048576,'Gigabytes (GB)':1000000000,'Gibibytes (GiB)':1073741824,'Terabytes (TB)':1000000000000,'Tebibytes (TiB)':1099511627776},
-'Speed':{'Metres per second (m/s)':1,'Metres per hour (m/h)':0.000277777778,'Kilometres per hour (km/h)':0.277777778,'Miles per hour (mph)':0.44704,'Knots (kn)':0.514444444,'Feet per second (ft/s)':0.3048,'Inches per second (in/s)':0.0254},
-'Time':{'Milliseconds (ms)':0.001,'Seconds (s)':1,'Minutes (min)':60,'Hours (h)':3600,'Days (d)':86400,'Weeks (wk)':604800}
-};
-let rates={'GHS':1,'USD':15.5,'EUR':17,'GBP':20,'NGN':0.009};
-let hist=[];
-
-function getD(){return document.getElementById('display')}
-function setD(v){getD().value=v}
-function toggleMode(){document.body.style.background=document.body.style.background==='white'?'black':'white';document.body.style.color=document.body.style.background==='white'?'black':'white'}
-
-// SOUND REMOVED - beep does nothing now
-function beep(){}
-
-function showTab(t){
-['calc','sci','history','converter','currency','tip'].forEach(x=>{
-document.getElementById('panel'+x.charAt(0).toUpperCase()+x.slice(1)).classList.remove('active');
-});
-document.getElementById('panel'+t.charAt(0).toUpperCase()+t.slice(1)).classList.add('active');
-document.querySelectorAll('.tabs
+#display{width:100%;font-size:52px;text-align:right;padding:10px 5px;background:transparent;color:inherit;border:none;outline:none}
+#histTop{font-size:13px;text-align:right;color:#888;min-height:18px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+.btn{border:none;border-radius:50%;height:68px;font-size:22px;color:#fff;font-weight:bold}
+.btn:active{transform:scale(.93)}
+/* COLOURFUL KEYS - SAME AS YOUR VIDEO */
+.c1{background:#ff3b30}.c2{background:#ffcc00;color:#000}.c3{background:#ffcc00;color:#000}.c4{background:#ff5722}
+.c5{background:#2196F3}.c6{background:#9c27b0}.c7{background:#e91e63}.c8{background:#ff5722}
+.c9{background:#00bcd4}.c10{background:#8bc34a}.c11{background:#ff9800}.c12{background:#ff5722}
+.c13{background:#673ab7}.c14{background:#3f51b5}.c15{background:#009688}.c16{background:#ff5722}
+.c17{background:#795548}.c18{background:#607d8b}.c19{background:#607d8b}.c20{background:#4CAF50}
+.btn
