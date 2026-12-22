@@ -1,64 +1,16 @@
-<!DOCTYPE html>
-<html>
-<head>
-<title>DB CALCULATOR V2</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#fff;color:#111;font-family:Arial,sans-serif;min-height:100vh}
-.top{max-width:480px;margin:auto;padding:10px 14px 14px}
-.topBar{text-align:center;font-size:19px;font-weight:bold;padding:6px;color:#111}
-.icons{display:flex;justify-content:space-between;align-items:center;padding:10px 6px;border-bottom:1px solid #eee}
-.icons button{border:none;background:none;color:#666;font-size:24px;padding:8px}
-.icons button.active{color:#111}
-#histPanel{display:none;background:#f5f5f5;border:1px solid #eee;border-radius:16px;margin:8px 0;padding:8px;max-height:220px;overflow-y:auto}
-.histItem{display:flex;justify-content:space-between;padding:12px 8px;border-bottom:1px solid #eee}
-.histItem .e{font-size:14px;color:#666}.histItem .r{font-size:16px;color:#FF6D00;font-weight:bold}
-#display{font-size:52px;text-align:right;padding:12px 4px;min-height:64px;word-break:break-all;color:#111}
-#histTop{font-size:13px;text-align:right;color:#888;min-height:16px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
-.btn{height:64px;border:none;border-radius:32px;font-size:22px;color:#111;background:#F2F2F2}
-.btn:active{transform:scale(.96)}
-.op{color:#FF6D00!important}.c-red{color:#FF5252!important}.eq{background:#FF6D00!important;color:#fff!important}
-.small{font-size:11px;color:#999;text-align:center;margin-top:10px}
-.convTop{display:flex;align-items:center;gap:8px;padding:8px 2px}
-.convTop button{background:none;border:none;color:#111;font-size:26px}.convTop b{flex:1;font-size:19px;font-weight:400}
-.convTop .menuBtn{font-size:14px;background:#F2F2F2;border:1px solid #eee;padding:8px 12px;border-radius:20px;color:#111}
-.catrow{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
-.catrow button{border:none;background:none;color:#888;padding:8px 11px;border-radius:20px;white-space:nowrap}
-.catrow button.active{background:#FF6D00;color:#fff}
-.fromLine,.toLine{display:flex;justify-content:space-between;align-items:center;padding:14px 2px}
-.fromLine button,.toLine button{background:#F2F2F2;border:1px solid #eee;border-radius:12px;color:#111;font-size:17px;padding:10px 12px}
-.fromLine .v{font-size:28px;color:#111}.toLine .r{font-size:26px;color:#111}
-.popup{position:fixed;left:12px;right:12px;bottom:12px;background:#fff;border:1px solid #eee;border-radius:18px;padding:8px;z-index:99;max-height:62vh;overflow-y:auto;box-shadow:0 10px 30px rgba(0,0,0,.2)}
-.popupTitle{display:flex;justify-content:space-between;padding:12px;font-weight:bold;color:#111}
-.popupTitle button{background:none;border:none;color:#111;font-size:18px}
-.popup button.item{display:flex;justify-content:space-between;width:100%;background:none;border:none;color:#111;padding:14px 12px;font-size:17px;text-align:left}
-.popup button.item.sel{color:#FF6D00;background:#FFF3E0}
-.tipRow{display:flex;justify-content:space-between;padding:13px 2px;border-bottom:1px solid #eee}
-.tipPill{background:#F2F2F2;padding:7px 12px;border-radius:20px;font-size:13px;color:#111}
-.convEmpty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;gap:12px}
-.convEmpty .big{font-size:20px;font-weight:bold;color:#111}.convEmpty .sub{font-size:13px;color:#888;line-height:1.5}
-.convEmpty .tapBtn{background:#FF6D00;color:#fff;border:none;padding:14px 22px;border-radius:25px;font-size:16px;font-weight:bold}
-.swapBtn{width:44px;height:44px;border-radius:50%;background:#F2F2F2;border:1px solid #eee;font-size:20px;color:#111}
-</style>
-</head>
-<body>
-<div class="top">
-<div class="topBar">DB CALCULATOR V2</div>
-<div class="icons" id="calcIcons">
-<button id="icHist" onclick="toggleHistoryPanel()">&#128336;</button>
-<button onclick="openConv()">&#8942;</button>
-</div>
-<div class="convTop" id="convHdr" style="display:none"><button onclick="showCalc()">‹</button><b>Unit converter</b><button class="menuBtn" onclick="openMenuList()">☰ Menu</button></div>
-
-<div id="viewCalc">
-<div id="histPanel">
-<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px"><b>History</b><button onclick="clearHist()" style="background:#F2F2F2;color:#111;border:none;padding:7px 12px;border-radius:20px;font-size:12px">Clear history</button></div>
-<div id="histList"></div>
-<p style="font-size:11px;color:#999;text-align:center;padding:8px">Tap any history to reuse it</p>
-</div>
-<div id="histTop"></div><div id="display">0</div>
-<div class="grid">
-<button class="btn c-red" onclick="clr()">C</button><button class="btn" onclick="smartBracket()">()</button><button class="btn" onclick="addOp('%')">%</button><button class="btn op" onclick="addOp('/')">÷</button>
-<button class="btn" onclick="addNum('7')">7</button><button class="btn" onclick="addNum('8')">
+<!DOCTYPE html><html><head><title>DB CALCULATOR V2</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>*{box-sizing:border-box;margin:0}body{background:#000;color:#fff;font-family:Arial}.t{max-width:480px;margin:auto;padding:12px}.b{text-align:center;font-weight:bold;padding:6px}.i{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #222}.i button{background:none;border:none;color:#888;font-size:24px}#h{display:none;background:#111;border:1px solid #222;border-radius:14px;margin:8px 0;padding:8px}.hi{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #222}.hi .r{color:#00C853;font-weight:bold}#d{font-size:52px;text-align:right;padding:12px 4px;min-height:64px;word-break:break-all}#ht{font-size:13px;text-align:right;color:#888}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}.btn{height:64px;border:none;border-radius:18px;font-size:22px;color:#fff;background:#222}.op{color:#00C853}.red{color:#FF5252}.eq{background:#00C853}.s{font-size:11px;color:#555;text-align:center;margin-top:10px}.ct{display:flex;align-items:center;gap:8px;padding:8px}.ct button{background:none;border:none;color:#fff;font-size:26px}.ct b{flex:1}.ct .m{font-size:14px;background:#222;border:1px solid #333;padding:8px 12px;border-radius:20px}.cat{display:flex;gap:6px;overflow-x:auto;padding:10px 0}.cat button{background:none;border:none;color:#888;padding:8px 11px;border-radius:20px}.cat button.a{background:#00C853;color:#fff}.fl{display:flex;justify-content:space-between;padding:14px 2px}.fl button{background:#1a1a1a;border:1px solid #333;border-radius:12px;color:#fff;padding:10px}.fl .v{font-size:28px}.pop{position:fixed;left:12px;right:12px;bottom:12px;background:#222;border-radius:18px;padding:8px;z-index:99;max-height:60vh;overflow-y:auto}.pop .pt{display:flex;justify-content:space-between;padding:12px;font-weight:bold}.pop .pt button{background:none;border:none;color:#fff}.pop .it{display:flex;justify-content:space-between;width:100%;background:none;border:none;color:#fff;padding:14px;text-align:left}.pop .it.sel{color:#00C853;background:#333}.e{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;gap:12px}.e .tb{background:#00C853;color:#fff;border:none;padding:14px 22px;border-radius:25px;font-size:16px;font-weight:bold}</style></head>
+<body><div class="t"><div class="b">DB CALCULATOR V2</div>
+<div class="i" id="ci"><button id="ih" onclick="th()">🕐</button><button onclick="oc()">⋮</button></div>
+<div class="ct" id="ch" style="display:none"><button onclick="sc()">‹</button><b>Unit converter</b><button class="m" onclick="om()">☰ Menu</button></div>
+<div id="vc"><div id="h"><div style="display:flex;justify-content:space-between;padding:6px 8px"><b>History</b><button onclick="chh()" style="background:#222;color:#fff;border:none;padding:7px 12px;border-radius:20px">Clear history</button></div><div id="hl"></div></div><div id="ht"></div><div id="d">0</div>
+<div class="g"><button class="btn red" onclick="clr()">C</button><button class="btn" onclick="sb()">()</button><button class="btn" onclick="ao('%')">%</button><button class="btn op" onclick="ao('/')">÷</button><button class="btn" onclick="an('7')">7</button><button class="btn" onclick="an('8')">8</button><button class="btn" onclick="an('9')">9</button><button class="btn op" onclick="ao('*')">×</button><button class="btn" onclick="an('4')">4</button><button class="btn" onclick="an('5')">5</button><button class="btn" onclick="an('6')">6</button><button class="btn op" onclick="ao('-')">−</button><button class="btn" onclick="an('1')">1</button><button class="btn" onclick="an('2')">2</button><button class="btn" onclick="an('3')">3</button><button class="btn op" onclick="ao('+')">+</button><button class="btn" onclick="ng()">+/-</button><button class="btn" onclick="an('0')">0</button><button class="btn" onclick="an('.')">.</button><button class="btn eq" onclick="cc()">=</button></div><p class="s">Tap 🕐 History • Tap ⋮ Converters</p></div>
+<div id="vn" style="display:none"><div id="ce" class="e"><b style="font-size:20px">Tap Menu to choose a converter</b><span style="color:#888;font-size:13px">Area • Length • Temperature • Volume • Mass • Data • Speed • Time • Tip • Currency</span><button class="tb" onclick="om()">☰ Open Menu</button></div><div id="cc2" style="display:none"><div class="cat" id="cr"></div><div id="cb"></div><div class="g"><button class="btn" onclick="cn('7')">7</button><button class="btn" onclick="cn('8')">8</button><button class="btn" onclick="cn('9')">9</button><button class="btn op" onclick="cbk()">⌫</button><button class="btn" onclick="cn('4')">4</button><button class="btn" onclick="cn('5')">5</button><button class="btn" onclick="cn('6')">6</button><button class="btn op" onclick="sw()">↑</button><button class="btn" onclick="cn('1')">1</button><button class="btn" onclick="cn('2')">2</button><button class="btn" onclick="cn('3')">3</button><button class="btn op" onclick="sc()">↓</button><button class="btn red" onclick="ccl()">C</button><button class="btn" onclick="cn('0')">0</button><button class="btn" onclick="cn('.')">.</button><button class="btn eq" onclick="sc()">=</button></div></div></div></div>
+<div id="pp" class="pop" style="display:none"></div>
+<script>
+let cat='Currency',cv='1',ho=false,cs=false,hist=[{e:'120+40+40+40+120',r:'360'}];
+let order=['Area','Length','Temperature','Volume','Mass','Data','Speed','Time','Tip','Currency'];
+let U={'Area':{'Acres (ac)':4046.85,'Square metres (m²)':1,'Hectares (ha)':10000,'Square feet (ft²)':0.0929},'Length':{'Metres (m)':1,'Centimetres (cm)':0.01,'Kilometres (km)':1000,'Inches (in)':0.0254,'Feet (ft)':0.3048,'Miles (mi)':1609.34},'Temperature':{'Celsius (°C)':1,'Fahrenheit (°F)':1,'Kelvin (K)':1},'Volume':{'Litres (L)':1,'Millilitres (mL)':0.001,'US gallons (gal)':3.78541,'Cubic metres (m³)':1000},'Mass':{'Kilogrammes (kg)':1,'Grams (g)':0.001,'Pounds (lb)':0.45359,'Ounces (oz)':0.02834},'Data':{'Bytes (B)':1,'Kilobytes (KB)':1000,'Megabytes (MB)':1000000,'Gigabytes (GB)':1000000000},'Speed':{'Metres per second (m/s)':1,'Kilometres per hour (km/h)':0.27777,'Miles per hour (mi/h)':0.44704,'Knots (kn)':0.51444},'Time':{'Seconds (s)':1,'Minutes (min)':60,'Hours (h)':3600,'Days (d)':86400},'Tip':{},'Currency':{'Ghana Cedi (GHS)':1,'US Dollar (USD)':0.0645,'Euro (EUR)':0.0588,'British Pound (GBP)':0.05,'Nigerian Naira (NGN)':110,'Japanese Yen (JPY)':9.8,'Chinese Yuan (CNY)':0.46,'Indian Rupee (INR)':5.7,'Canadian Dollar (CAD)':0.09,'Australian Dollar (AUD)':0.098,'South African Rand (ZAR)':1.15,'Kenyan Shilling (KES)':8.3,'CFA Franc (XOF)':38.5}};
+let tip=15,sub='1',fu='US Dollar (USD)',tu='Euro (EUR)';
+function D(){return document.getElementById('d')}function an(n){let d=D();if(d.innerText=='0'&&n!='.')d.innerText='';d.innerText+=n}function ao(o){D().innerText+=o}function sb(){let d=D(),t=d.innerText,o=(t.match(/\(/g)||[]).length,c=(t.match(/\)/g)||[]).length;if(t=='0'){d.innerText='(';return}if(o>c&&/[0-9\)\.]/.test(t.slice(-1)))d.innerText+=')';else if(/[0-9\)]/.test(t.slice(-1))&&o==c)d.innerText+='×(';else d.innerText+='('}function clr(){D().innerText='0';document.getElementById('ht').innerText=''}function ng(){let d=D();d.innerText=d.innerText.startsWith('-')?d.innerText.slice(1):'-'+d.innerText}function cc(){let e=D().innerText;try{let r=eval(e.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-'));document.getElementById('ht').innerText=e+' = '+r;hist.unshift({e:e,r:String(r)});rh();D().innerText=r}catch(err){D().innerText='Error'}}function th(){ho=!ho;document.getElementById('h').style.display=ho?'block':'none';rh()}function rh(){document.getElementById('hl').innerHTML=hist.map((h,i)=>`<div class="hi" onclick="uh(${i})"><span style="color:#888">${h.e}</span><span class="r">= ${h.r}</span></div>`).join('')}function uh(i){D().innerText=hist[i].r;th()}function chh(){hist=[];rh()}function sc(){document.getElementById('vc').style.display='block';document.getElementById('vn').style.display='none';document.getElementById('ch').style.display='none';document.getElementById('ci').style.display='flex';cp()}function oc(){document.getElementById('vc').style.display='none';document.getElementById('vn').style.display='block';document.getElementById('ch').style.display='flex';document.getElementById('ci').style.display='none';cs=false;document.getElementById('ce').style.display='flex';document.getElementById('cc2').style.display='none'}function bc(){let r=document.getElementById('cr');r.innerHTML='';order.forEach(k=>{let b=document.createElement('button');b.innerText=k;if(k==cat)b.className='a';b.onclick=()=>{cat=k;cv='1';sd();bc()};r.appendChild(b)});bconv()}function sd(){let d={'Area':['Acres (ac)','Square metres (m²)'],'Length':['Metres (m)','Centimetres (cm)'],'Temperature':['Celsius (°C)','Fahrenheit (°F)'],'Volume':['Litres (L)','US gallons (gal)'],'Mass':['Kilogrammes (kg)','Pounds (lb)'],'Data':['Kilobytes (KB)','Megabytes (MB)'],'Speed':['Metres per second (m/s)','Kilometres per hour (km/h)'],'Time':['Seconds (s)','Hours (h)'],'Currency':['US Dollar (USD)','Euro (EUR)']}[cat];if(d){fu=d[0];tu=d[1]}}function su(f){let m=f.match(/\(([^)]+)\)/);return m?m[1]:f}function bconv(){let b=document.getElementById('cb');if(cat=='Tip'){let s=parseFloat(sub)||0,t=s*tip/100,tot=s+t;b.innerHTML=`<div class="fl"><span>Subtotal</span><b>${sub}</b></div><div class="fl"><span>${tip}% Tip</span><b>${t.toFixed(2)}</b></div><div class="fl"><span>Total</span><b>${tot.toFixed(2)}</b></div>`;return}let v=parseFloat(cv)||0,r=0;if(cat=='Temperature'){let c=v;if(fu.includes('Fahrenheit'))c=(v-32)*5/9;if(fu.includes('Kelvin'))c=v-273.15;if(tu.includes('Fahrenheit'))r=c*9/5+32;else if(tu.includes('Kelvin'))r=c+273.15;else r=c}else r=v*U[cat][fu]/U[cat][tu];b.innerHTML=`<div class="fl"><button onclick="ol('f')">${fu.replace(/ \(.*\)/,'')} ▼</button><div><span class="v">${cv}</span> ${su(fu)}</div></div><div class="fl"><button onclick="ol('t')">${tu.replace(/ \(.*\)/,'')} ▼</button><div><span class="v">${r.toLocaleString(undefined,{maximumFractionDigits:6})}</span> ${su(tu)}</div></div>${cat=='Currency'?`<div style="font-size:12px;color:#00C853;text-align:right;padding:4px">1 ${su(fu)} = ${(U[cat][tu]/U[cat][fu]).toFixed(4)} ${su(tu)}</div>`:''}`}
+function om(){let p=document.getElementById('pp');p.innerHTML=`<div class="pt"><span>Unit converters — choose one</span><button onclick="cp()">X</button></div>`+order.map(k=>`<button class="it ${k==cat?'sel':''}" onclick="pm('${k}')"><span>${k}</span><span>${k==cat?'✓':''}</span></button>`).join('');p.style.display='block'}function pm(k){cat=k;cv='1';sd();cp();cs=true;document.getElementById('ce').style.display='none';document.getElementById('cc2').style.display
