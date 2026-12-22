@@ -1,177 +1,189 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>DB CALCULATOR V2</title>
+<title>DB CALCULATOR PRO - Samsung Style</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-*{box-sizing:border-box} body{font-family:Arial;margin:0;background:#111}
-.top{max-width:420px;margin:auto;background:#111;color:white;min-height:100vh;padding:15px}
-.header{display:flex;justify-content:space-between;align-items:center}
-.mode{border:1px solid #444;background:#222;color:white;padding:6px 12px;border-radius:20px}
-.tabs{display:flex;justify-content:space-around;font-size:22px;padding:12px 0;border-bottom:1px solid #333}
-.tabs button{border:none;background:none;font-size:20px;color:#aaa}
-.tabs button.active{color:#00e676}
-#display{width:100%;font-size:52px;text-align:right;padding:15px 5px;overflow:hidden;word-break:break-all;min-height:70px}
-#history{font-size:14px;text-align:right;color:#aaa;min-height:20px}
+*{box-sizing:border-box} body{font-family:Arial,sans-serif;margin:0;background:#000;color:#fff}
+body.light{background:#f5f5f5;color:#000}
+.top{max-width:480px;margin:auto;min-height:100vh;padding:12px}
+.header{display:flex;justify-content:space-between;align-items:center;padding:6px 4px}
+.header b{font-size:19px}
+.mode{border:1px solid #444;background:#222;color:#fff;padding:7px 14px;border-radius:20px;font-size:15px}
+body.light .mode{background:#fff;color:#000;border-color:#ddd}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+.tabs button{border:none;background:#222;color:#aaa;padding:10px 16px;border-radius:20px;white-space:nowrap;font-weight:bold}
+body.light .tabs button{background:#e0e0e0;color:#555}
+.tabs button.active{background:#00C853;color:#fff}
+#display{width:100%;font-size:54px;text-align:right;padding:14px 6px;word-break:break-all;min-height:75px;font-weight:bold}
+#historyTop{font-size:14px;text-align:right;color:#888;min-height:20px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px}
-button.btn{height:70px;border:none;border-radius:50%;font-size:22px;color:white;box-shadow:0 4px 0 rgba(0,0,0,0.3)}
-.btn:active{transform:translateY(3px);box-shadow:none}
-.btn-clear{background:#F44336}
-.btn-bracket{background:#FFC107;color:black}
-.btn-percent{background:#FFC107;color:black}
-.btn-div{background:#FF5722}
-.btn-7{background:#2196F3}
-.btn-8{background:#9C27B0}
-.btn-9{background:#E91E63}
-.btn-mul{background:#FF5722}
-.btn-4{background:#00BCD4}
-.btn-5{background:#8BC34A}
-.btn-6{background:#FF9800}
-.btn-minus{background:#FF5722}
-.btn-1{background:#673AB7}
-.btn-2{background:#3F51B5}
-.btn-3{background:#009688}
-.btn-plus{background:#FF5722}
-.btn-neg{background:#795548}
-.btn-0{background:#607D8B}
-.btn-dot{background:#607D8B}
-.btn-equal{background:#00C853;font-size:28px}
-.panel{display:none;background:#1a1a1a;padding:12px;border-radius:12px;margin-top:10px;color:white}
-select,input{width:100%;padding:12px;font-size:16px;margin:6px 0;border-radius:10px;border:1px solid #444;background:#222;color:white}
-.small{font-size:13px;color:#888;text-align:center}
-body.light{background:#f5f5f5} body.light .top{background:white;color:black}
-body.light .panel{background:#fafafa;color:black}
-body.light select,body.light input{background:white;color:black}
-body.light .tabs button{color:#555}
+.btn{height:68px;border:none;border-radius:50%;font-size:22px;color:#fff;font-weight:bold;cursor:pointer}
+.btn:active{transform:scale(.93)}
+.c-clear{background:#F44336}.c-bracket{background:#FFC107;color:#000}.c-pct{background:#FFC107;color:#000}.c-op{background:#FF5722}
+.n7{background:#2196F3}.n8{background:#9C27B0}.n9{background:#E91E63}
+.n4{background:#00BCD4}.n5{background:#8BC34A}.n6{background:#FF9800}
+.n1{background:#673AB7}.n2{background:#3F51B5}.n3{background:#009688}
+.n-neg{background:#795548}.n0{background:#607D8B}.n-dot{background:#607D8B}.n-eq{background:#00C853;font-size:28px}
+.panel{display:none;background:#111;padding:16px;border-radius:16px;margin-top:8px}
+body.light .panel{background:#fff;border:1px solid #ddd}
+.catrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+.catrow button{border:none;background:#222;color:#ccc;padding:9px 15px;border-radius:20px;white-space:nowrap}
+body.light .catrow button{background:#eee;color:#333}
+.catrow button.active{background:#fff;color:#000;font-weight:bold}
+select,input{width:100%;padding:14px;font-size:17px;margin:7px 0;border-radius:12px;border:1px solid #444;background:#222;color:#fff;outline:none}
+body.light select,body.light input{background:#f9f9f9;color:#000;border-color:#ddd}
+label{font-size:13px;color:#aaa}
+body.light label{color:#666}
+.big{font-size:28px;text-align:right;word-break:break-all;margin-top:12px;font-weight:bold}
+.row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #222}
+body.light .row{border-color:#eee}
+.small{font-size:12px;color:#888;text-align:center;margin-top:14px}
+.clearBtn{width:100%;padding:13px;background:#F44336;color:#fff;border:none;border-radius:12px;margin-top:12px;font-size:16px;font-weight:bold}
+.swapBtn{width:100%;padding:11px;background:#2196F3;color:#fff;border:none;border-radius:12px;margin:6px 0;font-weight:bold}
+.rateBox{background:#1a2a1a;padding:10px;border-radius:10px;text-align:center;font-size:13px;color:#8f8;margin:8px 0}
+body.light .rateBox{background:#e8f5e9;color:#2e7d32}
 </style>
 </head>
 <body>
 <div class="top">
-<div class="header"><b>🧮 DB CALCULATOR V2</b><button class="mode" onclick="toggleMode()">🌙 Dark / ☀️ Light</button></div>
+<div class="header"><b>🧮 DB CALCULATOR PRO</b><button class="mode" onclick="toggleMode()">🌙 / ☀️</button></div>
+
 <div class="tabs">
-<button onclick="showTab('calc')" id="tCalc" class="active">🧮</button>
-<button onclick="showTab('history')" id="tHist">🕐</button>
-<button onclick="showTab('converter')" id="tConv">📏</button>
-<button onclick="showTab('sci')" id="tSci">ƒx</button>
-<button onclick="back()" style="color:#00e676">⌫</button>
+<button onclick="showTab('calc')" id="tabCalc" class="active">🧮 Calc</button>
+<button onclick="showTab('sci')" id="tabSci">fx Scientific</button>
+<button onclick="showTab('converter')" id="tabConv">🔄 Units</button>
+<button onclick="showTab('currency')" id="tabCurr">💱 Currency</button>
+<button onclick="showTab('tip')" id="tabTip">💡 Tip</button>
+<button onclick="showTab('history')" id="tabHist">🕐 History</button>
 </div>
-<div id="history"></div>
+
+<!-- CALC -->
+<div id="calcPanel">
+<div id="historyTop"></div>
 <div id="display">0</div>
-
-<div id="panelCalc">
 <div class="grid">
-<button class="btn btn-clear" onclick="clr()">C</button>
-<button class="btn btn-bracket" onclick="bracket()">( )</button>
-<button class="btn btn-percent" onclick="add('%')">%</button>
-<button class="btn btn-div" onclick="add('/')">÷</button>
-<button class="btn btn-7" onclick="add('7')">7</button>
-<button class="btn btn-8" onclick="add('8')">8</button>
-<button class="btn btn-9" onclick="add('9')">9</button>
-<button class="btn btn-mul" onclick="add('*')">×</button>
-<button class="btn btn-4" onclick="add('4')">4</button>
-<button class="btn btn-5" onclick="add('5')">5</button>
-<button class="btn btn-6" onclick="add('6')">6</button>
-<button class="btn btn-minus" onclick="add('-')">−</button>
-<button class="btn btn-1" onclick="add('1')">1</button>
-<button class="btn btn-2" onclick="add('2')">2</button>
-<button class="btn btn-3" onclick="add('3')">3</button>
-<button class="btn btn-plus" onclick="add('+')">+</button>
-<button class="btn btn-neg" onclick="neg()">+/-</button>
-<button class="btn btn-0" onclick="add('0')">0</button>
-<button class="btn btn-dot" onclick="add('.')">.</button>
-<button class="btn btn-equal" onclick="calc()">=</button>
+<button class="btn c-clear" onclick="clr()">C</button>
+<button class="btn c-bracket" onclick="bracket()">( )</button>
+<button class="btn c-pct" onclick="add('%')">%</button>
+<button class="btn c-op" onclick="add('/')">÷</button>
+<button class="btn n7" onclick="add('7')">7</button>
+<button class="btn n8" onclick="add('8')">8</button>
+<button class="btn n9" onclick="add('9')">9</button>
+<button class="btn c-op" onclick="add('*')">×</button>
+<button class="btn n4" onclick="add('4')">4</button>
+<button class="btn n5" onclick="add('5')">5</button>
+<button class="btn n6" onclick="add('6')">6</button>
+<button class="btn c-op" onclick="add('-')">−</button>
+<button class="btn n1" onclick="add('1')">1</button>
+<button class="btn n2" onclick="add('2')">2</button>
+<button class="btn n3" onclick="add('3')">3</button>
+<button class="btn c-op" onclick="add('+')">+</button>
+<button class="btn n-neg" onclick="neg()">+/-</button>
+<button class="btn n0" onclick="add('0')">0</button>
+<button class="btn n-dot" onclick="add('.')">.</button>
+<button class="btn n-eq" onclick="calc()">=</button>
 </div>
+<div class="grid" style="margin-top:12px">
+<button class="btn" style="background:#333" onclick="back()">⌫</button>
+<button class="btn" style="background:#333" onclick="add('Math.sqrt(')">√</button>
+<button class="btn" style="background:#333" onclick="add('**2')">x²</button>
+<button class="btn" style="background:#333" onclick="showTab('sci')">fx ›</button>
 </div>
-
-<div id="panelHistory" class="panel"><b>History</b><div id="histList"></div><button onclick="clearHist()" style="width:100%;padding:10px;border-radius:20px;border:none;background:#333;color:white;margin-top:10px">Clear history</button></div>
-
-<div id="panelConverter" class="panel">
-<b>Unit converter</b>
-<select id="convType" onchange="setupConv()"><option value="volume">Volume</option><option value="length">Length</option><option value="mass">Mass</option><option value="temp">Temperature</option></select>
-<select id="fromUnit" onchange="doConv()"></select>
-<input id="convInput" type="number" value="16" oninput="doConv()">
-<select id="toUnit" onchange="doConv()"></select>
-<h2 id="convResult">16,000 L</h2>
+<p class="small">DB CALCULATOR PRO 🌈 | Made by Daniel Bitoba</p>
 </div>
 
-<div id="panelSci" class="panel"><b>Scientific</b>
+<!-- SCIENTIFIC -->
+<div id="sciPanel" class="panel">
+<h3 style="margin:0 0 10px">Scientific Calculator</h3>
 <div class="grid">
-<button class="btn" style="background:#2196F3" onclick="add('Math.sin(')">sin</button>
-<button class="btn" style="background:#9C27B0" onclick="add('Math.cos(')">cos</button>
-<button class="btn" style="background:#E91E63" onclick="add('Math.tan(')">tan</button>
-<button class="btn" style="background:#FF9800" onclick="add('Math.PI')">π</button>
-<button class="btn" style="background:#00BCD4" onclick="add('Math.sqrt(')">√</button>
-<button class="btn" style="background:#8BC34A" onclick="add('**2')">x²</button>
-<button class="btn" style="background:#FF5722" onclick="add('**')">x^y</button>
-<button class="btn" style="background:#673AB7" onclick="add('Math.log10(')">log</button>
-<button class="btn" style="background:#3F51B5" onclick="add('Math.log(')">ln</button>
-<button class="btn" style="background:#009688" onclick="add('Math.E')">e</button>
-<button class="btn" style="background:#FFC107;color:black" onclick="add('(')">(</button>
-<button class="btn" style="background:#FFC107;color:black" onclick="add(')')">)</button>
-</div></div>
-<p class="small">DB CALCULATOR V2 🌈 | Made by Daniel Bitoba</p>
+<button class="btn n7" onclick="add('Math.sin(')">sin</button>
+<button class="btn n8" onclick="add('Math.cos(')">cos</button>
+<button class="btn n9" onclick="add('Math.tan(')">tan</button>
+<button class="btn c-op" onclick="add('Math.PI')">π</button>
+<button class="btn n4" onclick="add('Math.asin(')">sin⁻¹</button>
+<button class="btn n5" onclick="add('Math.acos(')">cos⁻¹</button>
+<button class="btn n6" onclick="add('Math.atan(')">tan⁻¹</button>
+<button class="btn c-op" onclick="add('Math.E')">e</button>
+<button class="btn n1" onclick="add('Math.sqrt(')">√</button>
+<button class="btn n2" onclick="add('**2')">x²</button>
+<button class="btn n3" onclick="add('**3')">x³</button>
+<button class="btn c-op" onclick="add('**')">x^y</button>
+<button class="btn" style="background:#795548" onclick="add('Math.log10(')">log</button>
+<button class="btn" style="background:#607D8B" onclick="add('Math.log(')">ln</button>
+<button class="btn" style="background:#607D8B" onclick="add('1/(')">1/x</button>
+<button class="btn n-eq" onclick="add('!')">n!</button>
+<button class="btn" style="background:#333" onclick="add('(')">(</button>
+<button class="btn" style="background:#333" onclick="add(')')">)</button>
+<button class="btn" style="background:#333" onclick="add('Math.abs(')">|x|</button>
+<button class="btn" style="background:#333" onclick="showTab('calc')">← Calc</button>
+</div>
+<p class="small">Example: sin(0.5) = 0.479 | √(16) = 4 | 5! = 120 | (7+3)×2 = 20</p>
+<div id="sciDisplay" style="font-size:32px;text-align:right;padding:10px 0;word-break:break-all">0</div>
+<button class="btn n-eq" style="width:100%;border-radius:14px;height:52px" onclick="calcSci()">= CALCULATE</button>
 </div>
 
+<!-- CONVERTER -->
+<div id="converterPanel" class="panel">
+<h3 style="margin:0 0 8px">🔄 Unit Converter</h3>
+<div id="catrow" class="catrow"></div>
+<label>From</label><select id="fromUnit" onchange="doConv()"></select>
+<label>Amount - Type number here</label><input id="convInput" type="number" value="1" oninput="doConv()" placeholder="Type number here" style="font-size:26px;padding:18px">
+<label>To</label><select id="toUnit" onchange="doConv()"></select>
+<button class="swapBtn" onclick="swapUnits()">⇅ Swap Units</button>
+<div id="convResult" class="big"></div>
+<p class="small">1 Acre = 4,046.86 m² • 1 Inch = 2.54 cm • 1 US gal = 3.785 L • 1 Mile = 1.609 km</p>
+</div>
+
+<!-- CURRENCY -->
+<div id="currencyPanel" class="panel">
+<h3 style="margin:0 0 8px">💱 Currency Converter</h3>
+<div class="rateBox">💡 Rates are approx. For exact rate, check bank / Google. Updated: Dec 2026</div>
+<label>From</label><select id="curFrom" onchange="doCurr()"></select>
+<label>Amount</label><input id="curInput" type="number" value="100" oninput="doCurr()" style="font-size:26px">
+<label>To</label><select id="curTo" onchange="doCurr()"></select>
+<button class="swapBtn" onclick="swapCurr()">⇅ Swap Currency</button>
+<div id="curResult" class="big"></div>
+<div id="curBreakdown" style="font-size:13px;color:#aaa;margin-top:10px"></div>
+<p class="small">1 USD ≈ 15.50 GHS • 1 EUR ≈ 17.00 GHS • 1 GBP ≈ 20.00 GHS</p>
+</div>
+
+<!-- TIP -->
+<div id="tipPanel" class="panel">
+<h3 style="margin:0 0 8px">💡 Tip Calculator</h3>
+<label>Bill / Subtotal (GHS)</label><input id="tipSub" type="number" value="100" oninput="doTip()">
+<label>Tip %</label><input id="tipPct" type="number" value="15" oninput="doTip()">
+<div style="display:flex;gap:8px;margin:6px 0">
+<button onclick="setTip(10)" style="flex:1;padding:12px;border-radius:10px;border:none;background:#333;color:#fff">10%</button>
+<button onclick="setTip(15)" style="flex:1;padding:12px;border-radius:10px;border:none;background:#00C853;color:#fff">15%</button>
+<button onclick="setTip(20)" style="flex:1;padding:12px;border-radius:10px;border:none;background:#333;color:#fff">20%</button>
+<button onclick="setTip(25)" style="flex:1;padding:12px;border-radius:10px;border:none;background:#333;color:#fff">25%</button>
+</div>
+<label>Number of People</label><input id="tipPeople" type="number" value="1" oninput="doTip()">
+<div class="row"><span>Tip amount</span><b id="tipAmt">15.00</b></div>
+<div class="row"><span>Total + Tip</span><b id="tipTotal">115.00</b></div>
+<div class="row"><span>Each person pays</span><b id="tipEach" style="color:#00C853;font-size:20px">115.00</b></div>
+</div>
+
+<!-- HISTORY -->
+<div id="historyPanel" class="panel">
+<h3 style="margin:0">🕐 History</h3>
+<div id="histList"></div>
+<button class="clearBtn" onclick="clearHist()">Clear History</button>
+</div>
+
+</div>
 <script>
-let hist=[];
-let units={volume:{'Cubic metres (m3)':1,'Litres (L)':1000,'Millilitres (mL)':1000000},length:{'Metres':1,'Kilometres':0.001,'Centimetres':100,'Feet':3.2808},mass:{'Kilograms':1,'Grams':1000,'Pounds':2.2046},temp:{'Celsius':1,'Fahrenheit':1,'Kelvin':1}};
-function getD(){return document.getElementById('display').innerText}
-function setD(v){document.getElementById('display').innerText=v}
-function toggleMode(){document.body.classList.toggle('light')}
-function beep(){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.connect(a.destination);o.frequency.value=600;o.start();o.stop(a.currentTime+0.05)}catch(e){}}
-function showTab(t){
- document.getElementById('panelCalc').style.display=t=='calc'?'block':'none';
- document.getElementById('panelHistory').style.display=t=='history'?'block':'none';
- document.getElementById('panelConverter').style.display=t=='converter'?'block':'none';
- document.getElementById('panelSci').style.display=t=='sci'?'block':'none';
- if(t=='converter') setupConv();
-}
-function setupConv(){
- let type=document.getElementById('convType').value;
- let f=document.getElementById('fromUnit'), to=document.getElementById('toUnit');
- f.innerHTML=''; to.innerHTML='';
- for(let k in units[type]){ let o1=document.createElement('option'); o1.text=k; f.add(o1); let o2=document.createElement('option'); o2.text=k; to.add(o2); }
- if(type=='volume'){ f.selectedIndex=0; to.selectedIndex=1; }
- doConv();
-}
-function doConv(){
- let type=document.getElementById('convType').value;
- let v=parseFloat(document.getElementById('convInput').value)||0;
- let f=document.getElementById('fromUnit').value, to=document.getElementById('toUnit').value;
- let r=v;
- if(type=='temp'){
-   if(f=='Celsius'&&to=='Fahrenheit') r=v*9/5+32;
-   else if(f=='Fahrenheit'&&to=='Celsius') r=(v-32)*5/9;
-   else if(f=='Celsius'&&to=='Kelvin') r=v+273.15;
-   else if(f=='Kelvin'&&to=='Celsius') r=v-273.15;
- } else { r=v/units[type][f]*units[type][to]; }
- document.getElementById('convResult').innerText=r.toLocaleString()+' '+to;
-}
-function add(v){ beep(); let d=getD(); if(d=='0'&&v!='.') d=''; setD(d+v); }
-function bracket(){
-  beep();
-  let d=getD();
-  if(d=='0') d='';
-  let open=(d.match(/\(/g)||[]).length;
-  let close=(d.match(/\)/g)||[]).length;
-  if(open>close) setD(d+')');
-  else setD(d+'(');
-}
-function clr(){ beep(); setD('0'); }
-function back(){ beep(); let d=getD(); setD(d.slice(0,-1)||'0'); }
-function neg(){ beep(); let d=getD(); setD(d.startsWith('-')?d.slice(1):'-'+d); }
-function calc(){
- beep(); let d=getD();
- try{
-  let expr=d.replace(/×/g,'*').replace(/÷/g,'/');
-  let res=eval(expr);
-  hist.unshift(d+' = '+res);
-  document.getElementById('history').innerHTML=hist.slice(0,2).join('<br>');
-  document.getElementById('histList').innerHTML=hist.join('<br>');
-  setD(String(res));
- }catch(e){ setD('Error'); }
-}
-function clearHist(){ hist=[]; document.getElementById('history').innerHTML=''; document.getElementById('histList').innerHTML=''; }
-</script>
-</body>
-</html>
+let curCat='Area';
+let units={
+'Area':{'Acres (ac)':4046.8564224,'Ares (a)':100,'Hectares (ha)':10000,'Square centimetres (cm²)':0.0001,'Square feet (ft²)':0.09290304,'Square inches (in²)':0.00064516,'Square metres (m²)':1,'Square kilometres (km²)':1000000},
+'Length':{'Millimetres (mm)':0.001,'Centimetres (cm)':0.01,'Metres (m)':1,'Kilometres (km)':1000,'Inches (in)':0.0254,'Feet (ft)':0.3048,'Yards (yd)':0.9144,'Miles (mi)':1609.344,'Nautical miles (NM)':1852},
+'Temperature':{'Celsius (°C)':1,'Fahrenheit (°F)':1,'Kelvin (K)':1},
+'Volume':{'UK gallons (gal)':4.54609,'US gallons (gal)':3.785411784,'Litres (L)':1,'Millilitres (mL)':0.001,'Cubic centimetres (cm³)':0.001,'Cubic metres (m³)':1000,'Cubic inches (in³)':0.016387064,'Cubic feet (ft³)':28.316846592},
+'Mass':{'Tons (t)':1000,'UK tons (t)':1016.047,'US tons (t)':907.18474,'Pounds (lb)':0.45359237,'Ounces (oz)':0.028349523125,'Kilogrammes (kg)':1,'Grams (g)':0.001,'Milligrams (mg)':0.000001},
+'Data':{'Bits (bit)':0.125,'Bytes (B)':1,'Kilobytes (KB)':1000,'Kibibytes (KiB)':1024,'Megabytes (MB)':1000000,'Mebibytes (MiB)':1048576,'Gigabytes (GB)':1000000000,'Terabytes (TB)':1000000000000},
+'Speed':{'Metres per second (m/s)':1,'Kilometres per hour (km/h)':0.277777778,'Miles per hour (mi/h)':0.44704,'Knots (kn)':0.514444444,'Feet per second (ft/s)':0.3048},
+'Time':{'Milliseconds (ms)':0.001,'Seconds (s)':1,'Minutes (min)':60,'Hours (h)':3600,'Days (d)':86400,'Weeks (wk)':604800,'Months':2629746,'Years':31556952}
+};
+// Rates vs 1 GHS - approx Dec 2026
+let rates={'GHS':1,'USD':0.0645,'EUR':0.0588,'GBP':0.05,'NGN':110,'JPY':9.8,'CNY':0.
