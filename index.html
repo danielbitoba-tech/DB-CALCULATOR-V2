@@ -1,61 +1,56 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>DB CALCULATOR V2 - Samsung Exact</title>
+<title>DB CALCULATOR V2</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
 *{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#000;color:#fff}
-.top{max-width:480px;margin:auto;min-height:100vh;padding:10px 12px}
-.hdr{display:flex;justify-content:space-between;align-items:center;padding:6px 2px}
-.hdr b{font-size:18px}
-.hdr button{background:#222;color:#fff;border:none;width:38px;height:38px;border-radius:50%;font-size:16px}
-.icons{display:flex;gap:28px;padding:16px 6px;border-bottom:1px solid #222;justify-content:flex-start}
-.icons button{border:none;background:transparent;color:#aaa;font-size:22px;padding:6px 10px;border-radius:20px}
-.icons button.active{background:#222;color:#fff}
-#display{font-size:58px;text-align:right;padding:18px 4px;min-height:84px;word-break:break-all;font-weight:300}
+.top{max-width:480px;margin:auto;min-height:100vh;padding:10px 14px}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:8px 2px}
+.hdr b{font-size:19px;font-weight:400}
+.icons{display:flex;gap:32px;padding:18px 6px;border-bottom:1px solid #1a1a1a}
+.icons button{border:none;background:transparent;color:#888;font-size:22px}
+.icons button.active{color:#fff}
+.icons .green{color:#00C853}
+#display{font-size:60px;text-align:right;padding:22px 4px;min-height:90px;word-break:break-all;font-weight:300}
 #histTop{font-size:14px;text-align:right;color:#888;min-height:18px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
-.btn{height:68px;border:none;border-radius:50%;font-size:23px;color:#fff;background:#1e1e1e}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:10px}
+.btn{height:70px;border:none;border-radius:50%;font-size:23px;color:#fff;background:#1c1c1c}
 .btn:active{transform:scale(.94)}
-.op{background:#2e2e2e;color:#fff}
+.op{background:#333;color:#fff}
 .eq{background:#00C853;font-size:26px}
-.convBtn{height:68px;border:none;border-radius:50%;font-size:23px;color:#fff;background:#1e1e1e}
-.convBtn:active{transform:scale(.94)}
-.green{background:#00C853}
-.updown{background:#1e1e1e;color:#777}
-.updown.on{background:#1e1e1e;color:#00C853}
+.greenBtn{color:#00C853}
 .panel{display:none}
-.catrow{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
-.catrow button{border:none;background:transparent;color:#888;padding:8px 10px;border-radius:20px;white-space:nowrap;font-size:15px}
-.catrow button.active{background:#333;color:#fff;font-weight:bold}
-select{width:100%;padding:10px 0;font-size:18px;background:#000;color:#fff;border:none;border-bottom:1px solid #222;outline:none}
-.convInput{width:100%;font-size:42px;text-align:right;background:#000;color:#fff;border:none;border-bottom:1px solid #222;outline:none;padding:10px 0}
-.convResult{font-size:38px;text-align:right;padding:14px 0;word-break:break-all;min-height:60px}
-.smallLab{font-size:12px;color:#888;text-align:right}
-.tipRow{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #222}
-.tipPill{background:#222;padding:7px 12px;border-radius:20px;font-size:13px}
-.histWrap{display:flex}
-.histLeft{flex:1;padding-right:10px;border-right:1px solid #222}
-.histItem{padding:12px 0;text-align:right}
-.histItem .e{font-size:15px;color:#ddd}
-.histItem .r{font-size:16px;color:#00C853;font-weight:bold}
-.clearBtn{background:#222;color:#fff;border:none;padding:12px 22px;border-radius:22px;margin-top:16px}
-.small{font-size:12px;color:#666;text-align:center;margin-top:16px}
+.catrow{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.catrow button{border:none;background:transparent;color:#888;padding:9px 12px;border-radius:22px;white-space:nowrap;font-size:15px}
+.catrow button.active{background:#2a2a2a;color:#fff;font-weight:bold}
+select{width:100%;padding:12px 0;font-size:19px;background:#000;color:#fff;border:none;border-bottom:1px solid #1a1a1a;outline:none}
+.convInput{width:100%;font-size:44px;text-align:right;background:#000;color:#fff;border:none;border-bottom:1px solid #1a1a1a;outline:none;padding:12px 0}
+.convResult{font-size:40px;text-align:right;padding:16px 0;word-break:break-all;min-height:64px}
+.unitLab{font-size:15px;color:#888;text-align:right;margin-top:-8px}
+.tipRow{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #1a1a1a}
+.tipPill{background:#2a2a2a;padding:7px 12px;border-radius:20px;font-size:13px}
+.histItem{padding:12px 0;text-align:right;border-bottom:1px solid #1a1a1a}
+.histItem .e{font-size:16px;color:#ddd}
+.histItem .r{font-size:17px;color:#00C853;font-weight:bold}
+.clearBtn{background:#222;color:#fff;border:none;padding:12px 24px;border-radius:22px;margin-top:16px}
+.small{font-size:12px;color:#555;text-align:center;margin-top:18px}
 </style>
 </head>
 <body>
 <div class="top">
 
-<!-- HEADER / UNIT HEADER -->
-<div class="hdr" id="mainHdr"><b>🧮 DB CALCULATOR V2</b><button onclick="toggleLight()">🌙</button></div>
-<div class="hdr" id="convHdr" style="display:none"><button onclick="backToCalc()" style="background:transparent;font-size:22px">‹</button><b style="flex:1;text-align:left;margin-left:8px;font-size:19px;font-weight:400">Unit converter</b><button onclick="toggleLight()">🌙</button></div>
+<!-- CALC HEADER -->
+<div class="hdr" id="mainHdr"><b></b><span></span></div>
+<!-- CONVERTER HEADER -->
+<div class="hdr" id="convHdr" style="display:none"><button onclick="backToCalc()" style="background:transparent;border:none;color:#fff;font-size:28px">‹</button><b style="flex:1;text-align:left;margin-left:6px">Unit converter</b></div>
 
 <!-- TOP ICONS - EXACT VIDEO -->
 <div class="icons">
 <button id="icHist" onclick="toggleHistory()">🕐</button>
 <button id="icConv" onclick="openConverter()">📏</button>
 <button id="icSci" onclick="toggleSci()">▦</button>
-<button onclick="backspace()" style="color:#00C853">⌫</button>
+<button class="green" onclick="backspace()">⌫</button>
 </div>
 
 <!-- CALC VIEW -->
@@ -63,25 +58,12 @@ select{width:100%;padding:10px 0;font-size:18px;background:#000;color:#fff;borde
 <div id="histTop"></div>
 <div id="display">0</div>
 
-<!-- HISTORY PANEL - LIKE VIDEO: LEFT SIDE + KEYPAD RIGHT -->
-<div id="histPanel" style="display:none">
-<div class="histWrap">
-<div class="histLeft" id="histList"></div>
-<div style="width:130px;padding-left:10px">
-<div class="grid" style="grid-template-columns:1fr;gap:10px;margin:0">
-<button class="btn op" onclick="addOp('/')">÷</button>
-<button class="btn op" onclick="addOp('*')">×</button>
-<button class="btn op" onclick="addOp('-')">−</button>
-<button class="btn op" onclick="addOp('+')">+</button>
-<button class="btn eq" onclick="calc()">=</button>
-</div>
-</div>
-</div>
+<div id="histPanel" class="panel">
+<div id="histList"></div>
 <button class="clearBtn" onclick="clearHist()">Clear history</button>
 </div>
 
-<!-- SCI PANEL -->
-<div id="sciPanel" style="display:none;padding:10px 0">
+<div id="sciPanel" class="panel" style="padding:8px 0">
 <div class="grid">
 <button class="btn" onclick="addSci('sin(')">sin</button>
 <button class="btn" onclick="addSci('cos(')">cos</button>
@@ -96,11 +78,10 @@ select{width:100%;padding:10px 0;font-size:18px;background:#000;color:#fff;borde
 <button class="btn" onclick="addSci('(')">(</button>
 <button class="btn op" onclick="addSci(')')">)</button>
 </div>
-<p class="small">Deg mode • Try video: sin(5×cos(2×tan(4))) = -0.0871554838</p>
+<p class="small">Deg mode • sin(5×cos(2×tan(4))) = -0.0871554838</p>
 </div>
 
-<!-- NORMAL KEYPAD - EXACT VIDEO -->
-<div class="grid" id="calcKeys">
+<div class="grid">
 <button class="btn" onclick="clr()">C</button>
 <button class="btn" onclick="smartBracket()">()</button>
 <button class="btn" onclick="addOp('%')">%</button>
@@ -122,26 +103,130 @@ select{width:100%;padding:10px 0;font-size:18px;background:#000;color:#fff;borde
 <button class="btn" onclick="addNum('.')">.</button>
 <button class="btn eq" onclick="calc()">=</button>
 </div>
-<p class="small">DB CALCULATOR V2 | Made by Daniel Bitoba • No Sound</p>
+<p class="small">DB CALCULATOR V2 | Made by Daniel Bitoba</p>
 </div>
 
 <!-- CONVERTER VIEW - EXACT VIDEO -->
 <div id="convView" style="display:none">
 <div class="catrow" id="catrow"></div>
 <div id="convBody"></div>
-
-<!-- CONVERTER KEYPAD - EXACT VIDEO: 7 8 9 ⌫ / 4 5 6 C / 1 2 3 ↑ / +/- 0 . ↓ -->
 <div class="grid">
-<button class="convBtn" onclick="convNum('7')">7</button>
-<button class="convBtn" onclick="convNum('8')">8</button>
-<button class="convBtn" onclick="convNum('9')">9</button>
-<button class="convBtn" style="color:#00C853" onclick="convBack()">⌫</button>
-<button class="convBtn" onclick="convNum('4')">4</button>
-<button class="convBtn" onclick="convNum('5')">5</button>
-<button class="convBtn" onclick="convNum('6')">6</button>
-<button class="convBtn" onclick="convClear()">C</button>
-<button class="convBtn" onclick="convNum('1')">1</button>
-<button class="convBtn" onclick="convNum('2')">2</button>
-<button class="convBtn" onclick="convNum('3')">3</button>
-<button class="convBtn updown" id="upBtn" onclick="swapConv()">↑</button>
-<button class="convBtn" onclick="convNeg()">
+<button class="btn" onclick="convNum('7')">7</button>
+<button class="btn" onclick="convNum('8')">8</button>
+<button class="btn" onclick="convNum('9')">9</button>
+<button class="btn greenBtn" onclick="convBack()">⌫</button>
+<button class="btn" onclick="convNum('4')">4</button>
+<button class="btn" onclick="convNum('5')">5</button>
+<button class="btn" onclick="convNum('6')">6</button>
+<button class="btn" onclick="convClear()">C</button>
+<button class="btn" onclick="convNum('1')">1</button>
+<button class="btn" onclick="convNum('2')">2</button>
+<button class="btn" onclick="convNum('3')">3</button>
+<button class="btn greenBtn" onclick="swapConv()">↑</button>
+<button class="btn" style="color:#555" onclick="convNeg()">+/-</button>
+<button class="btn" onclick="convNum('0')">0</button>
+<button class="btn" onclick="convNum('.')">.</button>
+<button class="btn eq" onclick="backToCalc()">↓</button>
+</div>
+<p class="small">↑ Swap • ↓ Back to Calculator • ⌫ Delete</p>
+</div>
+
+</div>
+<script>
+let curCat='Area', sciOpen=false, histOpen=false;
+let hist=[{e:'120+40+40+40+120',r:'360'},{e:'sin(5×cos(2×tan(4)))',r:'-0.0871554838',deg:true}];
+let units={
+'Area':{'Ares (a)':100,'Acres (ac)':4046.8564224,'Hectares (ha)':10000,'Square centimetres (cm²)':0.0001,'Square feet (ft²)':0.09290304,'Square inches (in²)':0.00064516,'Square metres (m²)':1},
+'Length':{'Inches (in)':0.0254,'Millimetres (mm)':0.001,'Centimetres (cm)':0.01,'Metres (m)':1,'Kilometres (km)':1000,'Feet (ft)':0.3048,'Yards (yd)':0.9144,'Miles (mi)':1609.344,'Nautical miles (NM)':1852,'Mils (mil)':0.0000254},
+'Temperature':{'Fahrenheit (°F)':1,'Celsius (°C)':1,'Kelvin (K)':1},
+'Volume':{'US gallons (gal)':3.785411784,'UK gallons (gal)':4.54609,'Litres (L)':1,'Millilitres (mL)':0.001,'Cubic centimetres (cm³)':0.001,'Cubic metres (m³)':1000,'Cubic inches (in³)':0.016387064,'Cubic feet (ft³)':28.316846592},
+'Mass':{'Pounds (lb)':0.45359237,'Ounces (oz)':0.028349523125,'Tons (t)':1000,'UK tons (t)':1016.047,'US tons (t)':907.18474,'Kilogrammes (kg)':1,'Grams (g)':0.001},
+'Data':{'Kilobytes (KB)':1000,'Bits (bit)':0.125,'Bytes (B)':1,'Kibibytes (KiB)':1024,'Megabytes (MB)':1000000,'Mebibytes (MiB)':1048576,'Gigabytes (GB)':1000000000,'Terabytes (TB)':1000000000000},
+'Speed':{'Metres per second (m/s)':1,'Inches per second (in/s)':0.0254,'Metres per hour (m/h)':0.000277777778,'Kilometres per second (km/s)':1000,'Kilometres per hour (km/h)':0.277777778,'Feet per second (ft/s)':0.3048,'Miles per hour (mi/h)':0.44704,'Knots (kn)':0.514444444},
+'Time':{'Seconds (s)':1,'Milliseconds (ms)':0.001,'Minutes (min)':60,'Hours (h)':3600,'Days (d)':86400,'Weeks (wk)':604800},
+'Tip':{},
+// CURRENCY INSIDE UNIT CONVERTER - NEW
+'Currency':{'Ghana Cedi (GHS)':1,'US Dollar (USD)':0.0645,'Euro (EUR)':0.0588,'British Pound (GBP)':0.05,'Nigerian Naira (NGN)':110,'Japanese Yen (JPY)':9.8,'Chinese Yuan (CNY)':0.46,'Indian Rupee (INR)':5.7,'Canadian Dollar (CAD)':0.09,'Australian Dollar (AUD)':0.098,'South African Rand (ZAR)':1.15,'Kenyan Shilling (KES)':8.3,'CFA Franc (XOF)':38.5}
+};
+let tipPct=15, tipPeople=1, tipSub='1';
+function getD(){return document.getElementById('display')}
+function addNum(n){let d=getD();if(d.innerText==='0'&&n!=='.')d.innerText='';d.innerText+=n}
+function addOp(o){getD().innerText+=o}
+function addSci(s){let d=getD();if(d.innerText==='0')d.innerText='';d.innerText+=s}
+function smartBracket(){let d=getD(),t=d.innerText;let o=(t.match(/\(/g)||[]).length,c=(t.match(/\)/g)||[]).length;if(t==='0'){d.innerText='(';return}if(o>c&&/[0-9\)\.]/.test(t.slice(-1)))d.innerText+=')';else if(/[0-9\)]/.test(t.slice(-1))&&o===c)d.innerText+='×(';else d.innerText+='('}
+function clr(){getD().innerText='0';document.getElementById('histTop').innerText=''}
+function backspace(){let d=getD();d.innerText=d.innerText.slice(0,-1)||'0'}
+function neg(){let d=getD();if(d.innerText.startsWith('-'))d.innerText=d.innerText.slice(1);else d.innerText='-'+d.innerText}
+function fact(n){if(n<0)return NaN;if(n===0)return 1;let r=1;for(let i=2;i<=n;i++)r*=i;return r}
+function calc(){
+let expr=getD().innerText;
+try{
+let clean=expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'Math.PI').replace(/√\(/g,'Math.sqrt(').replace(/sin\(/g,'Math.sin((Math.PI/180)*').replace(/cos\(/g,'Math.cos((Math.PI/180)*').replace(/tan\(/g,'Math.tan((Math.PI/180)*').replace(/log\(/g,'Math.log10(').replace(/ln\(/g,'Math.log(').replace(/\^/g,'**').replace(/(\d+)!/g,(m,n)=>fact(parseInt(n)));
+let res=eval(clean);
+document.getElementById('histTop').innerText=expr+' = '+res;
+hist.unshift({e:expr,r:String(res),deg:expr.includes('sin')||expr.includes('cos')||expr.includes('tan')});
+renderHist();getD().innerText=res;
+}catch(e){getD().innerText='Error'}
+}
+function toggleSci(){sciOpen=!sciOpen;document.getElementById('sciPanel').style.display=sciOpen?'block':'none';document.getElementById('icSci').classList.toggle('active',sciOpen)}
+function toggleHistory(){histOpen=!histOpen;document.getElementById('histPanel').style.display=histOpen?'block':'none';document.getElementById('icHist').classList.toggle('active',histOpen);renderHist()}
+function renderHist(){document.getElementById('histList').innerHTML=hist.map(h=>`<div class="histItem"><div class="e">${h.e}</div><div class="r">${h.deg?'Deg ':''}=${h.r}</div></div>`).join('')}
+function clearHist(){hist=[];renderHist();document.getElementById('histTop').innerText=''}
+function openConverter(){document.getElementById('calcView').style.display='none';document.getElementById('convView').style.display='block';document.getElementById('mainHdr').style.display='none';document.getElementById('convHdr').style.display='flex';document.getElementById('icConv').classList.add('active');buildCats()}
+function backToCalc(){document.getElementById('calcView').style.display='block';document.getElementById('convView').style.display='none';document.getElementById('mainHdr').style.display='flex';document.getElementById('convHdr').style.display='none';document.getElementById('icConv').classList.remove('active')}
+function buildCats(){
+let row=document.getElementById('catrow');row.innerHTML='';
+Object.keys(units).forEach(k=>{let b=document.createElement('button');b.innerText=k;if(k===curCat)b.classList.add('active');b.onclick=()=>{curCat=k;buildCats()};row.appendChild(b)});
+buildConv();
+}
+function buildConv(){
+let body=document.getElementById('convBody');
+if(curCat==='Tip'){
+body.innerHTML=`<div class="tipRow"><span>Subtotal</span><b id="tipSubVal" style="font-size:24px">${tipSub}</b></div>
+<div class="tipRow"><span><span class="tipPill">🧾 ${tipPct}%</span></span><span style="text-align:right"><b id="tipAmtVal">0.15</b><div class="unitLab">Tip amount</div></span></div>
+<div class="tipRow"><span>Total</span><b id="tipTotalVal" style="font-size:24px">1.15</b></div>
+<div class="tipRow"><span><span class="tipPill">👥 ${tipPeople}</span></span><span style="text-align:right"><b id="tipEachVal">1.15</b><div class="unitLab">Each</div></span></div>
+<div style="display:flex;gap:8px;margin-top:12px"><button onclick="setTipPct(10)" style="flex:1;padding:10px;border-radius:20px;border:none;background:#222;color:#fff">10%</button><button onclick="setTipPct(15)" style="flex:1;padding:10px;border-radius:20px;border:none;background:#00C853;color:#fff">15%</button><button onclick="setTipPct(20)" style="flex:1;padding:10px;border-radius:20px;border:none;background:#222;color:#fff">20%</button><button onclick="setTipPct(25)" style="flex:1;padding:10px;border-radius:20px;border:none;background:#222;color:#fff">25%</button></div>`;
+doTip();return;
+}
+let opts=Object.keys(units[curCat]).map(k=>`<option>${k}</option>`).join('');
+let defs={'Area':['Ares (a)','Square metres (m²)'],'Length':['Inches (in)','Centimetres (cm)'],'Temperature':['Fahrenheit (°F)','Celsius (°C)'],'Volume':['US gallons (gal)','Litres (L)'],'Mass':['Pounds (lb)','Kilogrammes (kg)'],'Data':['Kilobytes (KB)','Megabytes (MB)'],'Speed':['Metres per second (m/s)','Inches per second (in/s)'],'Time':['Seconds (s)','Hours (h)'],'Currency':['Ghana Cedi (GHS)','US Dollar (USD)']};
+let d=defs[curCat]||[Object.keys(units[curCat])[0],Object.keys(units[curCat])[1]];
+body.innerHTML=`<select id="fromUnit" onchange="doConv()">${opts}</select>
+<input id="convInput" class="convInput" value="1" oninput="doConv()">
+<div class="unitLab" id="fromUnitLab"></div>
+<select id="toUnit" onchange="doConv()" style="margin-top:14px">${opts}</select>
+<div id="convResult" class="convResult"></div>
+<div class="unitLab" id="toUnitLab"></div>
+<div id="curRate" class="unitLab" style="margin-top:8px;color:#00C853"></div>`;
+document.getElementById('fromUnit').value=d[0];document.getElementById('toUnit').value=d[1];doConv();
+}
+function setTipPct(p){tipPct=p;buildConv()}
+function doTip(){
+let sub=parseFloat(tipSub)||0;let tip=sub*tipPct/100,total=sub+tip;
+if(document.getElementById('tipAmtVal')){document.getElementById('tipAmtVal').innerText=tip.toFixed(2);document.getElementById('tipTotalVal').innerText=total.toFixed(2);document.getElementById('tipEachVal').innerText=(total/tipPeople).toFixed(2)}
+}
+function shortUnit(full){let m=full.match(/\(([^)]+)\)/);return m?m[1]:full}
+function doConv(){
+let inp=document.getElementById('convInput');if(!inp)return;
+let v=parseFloat(inp.value);if(isNaN(v))v=0;
+let from=document.getElementById('fromUnit').value,to=document.getElementById('toUnit').value;let r=0;
+if(curCat==='Temperature'){
+if(from.includes('Fahrenheit'))r=(v-32)*5/9;else if(from.includes('Kelvin'))r=v-273.15;else r=v;
+if(to.includes('Fahrenheit'))r=r*9/5+32;else if(to.includes('Kelvin'))r=r+273.15;
+}else{r=v*units[curCat][from]/units[curCat][to]}
+document.getElementById('fromUnitLab').innerText=shortUnit(from);
+document.getElementById('convResult').innerText=r.toLocaleString(undefined,{maximumFractionDigits:10});
+document.getElementById('toUnitLab').innerText=shortUnit(to);
+if(curCat==='Currency'){document.getElementById('curRate').innerText='1 '+shortUnit(from)+' = '+(units[curCat][to]/units[curCat][from]).toFixed(4)+' '+shortUnit(to)+' • Approx rate'}
+else{document.getElementById('curRate').innerText=''}
+}
+function swapConv(){if(curCat==='Tip')return;let f=document.getElementById('fromUnit'),t=document.getElementById('toUnit');let tmp=f.value;f.value=t.value;t.value=tmp;doConv()}
+function convNum(n){if(curCat==='Tip'){if(tipSub==='1'&&n!=='.')tipSub='';tipSub+=n;document.getElementById('tipSubVal').innerText=tipSub;doTip();return}let inp=document.getElementById('convInput');if(inp.value==='1'&&n!=='.')inp.value='';inp.value+=n;doConv()}
+function convBack(){if(curCat==='Tip'){tipSub=tipSub.slice(0,-1)||'0';document.getElementById('tipSubVal').innerText=tipSub;doTip();return}let inp=document.getElementById('convInput');inp.value=inp.value.slice(0,-1)||'0';doConv()}
+function convClear(){if(curCat==='Tip'){tipSub='0';document.getElementById('tipSubVal').innerText=tipSub;doTip();return}document.getElementById('convInput').value='0';doConv()}
+function convNeg(){if(curCat==='Tip')return;let inp=document.getElementById('convInput');if(inp.value.startsWith('-'))inp.value=inp.value.slice(1);else inp.value='-'+inp.value;doConv()}
+renderHist();
+</script>
+</body>
+</html>
