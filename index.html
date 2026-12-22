@@ -6,20 +6,20 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#000;color:#fff;font-family:Arial,sans-serif}
 .top{max-width:480px;margin:auto;height:100dvh;display:flex;flex-direction:column;padding:8px 14px 6px}
-.topBar{padding:6px 2px;font-size:17px;text-align:center}
+.topBar{padding:6px 2px;font-size:20px;font-weight:bold;text-align:center;letter-spacing:1px}
 .icons{display:flex;justify-content:space-between;align-items:center;padding:12px 8px;border-bottom:1px solid #222}
 .icons button{border:none;background:transparent;color:#888;font-size:22px}
 .icons button.active{color:#fff}.icons .green{color:#00C853;font-size:24px}
 #display{font-size:52px;text-align:right;padding:10px 4px;min-height:62px;font-weight:300;word-break:break-all;line-height:1}
 #histTop{font-size:13px;text-align:right;color:#888;min-height:16px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
-.btn{height:62px;border:none;border-radius:50%;font-size:22px;color:#fff;background:#222}.btn:active{transform:scale(.94)}
-.op{background:#444!important}.eq{background:#00C853!important;font-size:26px}
+.btn{height:62px;border:none;border-radius:18px;font-size:22px;color:#fff;background:#222}.btn:active{transform:scale(.96)}
+.op{background:#444!important}.eq{background:#00C853!important}
 .small{font-size:11px;color:#555;text-align:center;margin-top:8px}
 .view{flex:1;display:flex;flex-direction:column;overflow:hidden}
 .convTop{display:flex;align-items:center;gap:8px;padding:8px 2px}
 .convTop button{background:transparent;border:none;color:#fff;font-size:26px}.convTop b{flex:1;font-size:19px;font-weight:400}
-.convTop .menuBtn{font-size:14px;background:#222;padding:8px 12px;border-radius:20px}
+.convTop .menuBtn{font-size:14px;background:#262626;border:1px solid #333;padding:8px 12px;border-radius:20px}
 .catrow{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
 .catrow button{border:none;background:transparent;color:#888;padding:8px 11px;border-radius:20px;white-space:nowrap;font-size:14px}
 .catrow button.active{background:#00C853!important;color:#fff!important}
@@ -29,11 +29,11 @@
 .toLine{display:flex;justify-content:space-between;align-items:center;padding:10px 2px}
 .toLine button{background:#1a1a1a;border:1px solid #333;border-radius:12px;color:#fff;font-size:17px;padding:10px 12px}
 .toLine .r{font-size:26px;text-align:right}.toLine .u2{font-size:16px;color:#888;margin-left:6px}
-.popup{position:fixed;left:12px;right:12px;bottom:12px;background:#262626;border-radius:18px;padding:8px;z-index:99;max-height:60vh;overflow-y:auto}
-.popupTitle{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 6px;color:#888;font-size:13px}
+.popup{position:fixed;left:12px;right:12px;bottom:12px;background:#262626;border-radius:18px;padding:8px;z-index:99;max-height:62vh;overflow-y:auto}
+.popupTitle{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 6px;color:#fff;font-size:16px;font-weight:bold}
 .popupTitle button{background:transparent;border:none;color:#fff;font-size:18px}
-.popup button.item{display:flex;justify-content:space-between;width:100%;background:transparent;border:none;color:#fff;padding:14px 12px;font-size:17px;text-align:left}
-.popup button.item.sel{color:#00C853;font-weight:bold;background:#333;border-radius:10px}
+.popup button.item{display:flex;justify-content:space-between;width:100%;background:transparent;border:none;color:#fff;padding:14px 12px;font-size:17px;text-align:left;border-radius:12px}
+.popup button.item.sel{color:#00C853;font-weight:bold;background:#333}
 .tipRow{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid #222}
 .tipPill{background:#333;color:#fff;padding:7px 12px;border-radius:20px;font-size:13px}
 .histItem{padding:12px 4px;text-align:right;border-bottom:1px solid #222}
@@ -41,7 +41,7 @@
 </head>
 <body>
 <div class="top">
-<div class="topBar"><b>DB CALCULATOR V2</b></div>
+<div class="topBar">DB CALCULATOR V2</div>
 <div class="icons">
 <button id="icHist" onclick="showCalc();toggleHist()">&#128336;</button>
 <button id="icConv" onclick="openConv()">&#128207;</button>
@@ -73,11 +73,11 @@
 <div id="convBody"></div>
 <div class="grid">
 <button class="btn" onclick="convNum('7')">7</button><button class="btn" onclick="convNum('8')">8</button><button class="btn" onclick="convNum('9')">9</button><button class="btn" style="color:#00C853" onclick="convBack()">⌫</button>
-<button class="btn" onclick="convNum('4')">4</button><button class="btn" onclick="convNum('5')">5</button><button class="btn" onclick="convNum('6')">6</button><button class="btn" onclick="convClear()">C</button>
-<button class="btn" onclick="convNum('1')">1</button><button class="btn" onclick="convNum('2')">2</button><button class="btn" onclick="convNum('3')">3</button><button class="btn" style="color:#00C853" onclick="swapConv()">↑</button>
-<button class="btn" onclick="convNeg()">+/-</button><button class="btn" onclick="convNum('0')">0</button><button class="btn" onclick="convNum('.')">.</button><button class="btn" style="color:#00C853" onclick="showCalc()">↓</button>
+<button class="btn" onclick="convNum('4')">4</button><button class="btn" onclick="convNum('5')">5</button><button class="btn" onclick="convNum('6')">6</button><button class="btn" style="color:#00C853" onclick="swapConv()">↑</button>
+<button class="btn" onclick="convNum('1')">1</button><button class="btn" onclick="convNum('2')">2</button><button class="btn" onclick="convNum('3')">3</button><button class="btn" style="color:#00C853" onclick="showCalc()">↓</button>
+<button class="btn" style="color:#00C853" onclick="convClear()">C</button><button class="btn" onclick="convNum('0')">0</button><button class="btn" onclick="convNum('.')">.</button><button class="btn eq" onclick="showCalc()">=</button>
 </div>
-<p class="small">Tap MENU for full list • Swipe top - Currency at end • Tap ▼ for unit list</p>
+<p class="small">Overview layout • Tap MENU for full list • Swipe top - Currency at end</p>
 </div>
 </div>
 <div id="popup" class="popup" style="display:none"></div>
