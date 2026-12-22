@@ -2,33 +2,63 @@
 <html>
 <head>
 <title>DB CALCULATOR V2</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#4A00E0 0%,#2A1A8A 55%,#1E2A78 100%);color:#fff;font-family:Arial,sans-serif}
-.top{max-width:480px;margin:auto;height:100dvh;display:flex;flex-direction:column;padding:8px 14px 6px}
-.topBar{padding:6px 2px;font-size:20px;font-weight:bold;text-align:center;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
-.icons{display:flex;justify-content:flex-end;align-items:center;padding:12px 8px;border-bottom:1px solid rgba(255,255,255,.25)}
-.icons button{border:none;background:rgba(255,255,255,.18);color:#fff;font-size:24px;width:44px;height:44px;border-radius:50%}
-.icons button.active{background:#fff;color:#4A00E0}
-#histPanel{display:none;background:rgba(255,255,255,.95);color:#222;border-radius:16px;margin:8px 0;padding:8px;max-height:220px;overflow-y:auto}
-.histItem{display:flex;justify-content:space-between;align-items:center;padding:12px 8px;border-bottom:1px solid #eee;cursor:pointer}
-.histItem:active{background:#eee}
-.histItem .e{font-size:14px;color:#666}
-.histItem .r{font-size:16px;color:#00C853;font-weight:bold}
-#display{font-size:52px;text-align:right;padding:10px 4px;min-height:62px;font-weight:300;word-break:break-all;line-height:1;text-shadow:0 2px 10px rgba(0,0,0,.3)}
-#histTop{font-size:13px;text-align:right;color:rgba(255,255,255,.8);min-height:16px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
-.btn{height:62px;border:none;border-radius:18px;font-size:22px;color:#fff;font-weight:bold;box-shadow:0 4px 10px rgba(0,0,0,.25)}.btn:active{transform:scale(.96)}
-.c-red{background:#FF5252!important}.c-yellow{background:#FFC107!important;color:#222!important}.c-orange{background:#FF9800!important}.c-blue{background:#2196F3!important}.c-purple{background:#9C27B0!important}.c-pink{background:#E91E63!important}.c-teal{background:#009688!important}.c-green{background:#4CAF50!important}.c-brown{background:#795548!important}.c-grey{background:#607D8B!important}.eq{background:#00E676!important;color:#111!important}
-.small{font-size:11px;color:rgba(255,255,255,.75);text-align:center;margin-top:8px}
-.convLink{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);color:#fff;padding:12px;border-radius:20px;margin-top:8px;font-size:14px;font-weight:bold}
-.view{flex:1;display:flex;flex-direction:column;overflow:hidden}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#111;font-family:Arial,sans-serif;min-height:100vh}
+.top{max-width:480px;margin:auto;padding:10px 14px 14px}
+.topBar{text-align:center;font-size:19px;font-weight:bold;padding:6px;color:#111}
+.icons{display:flex;justify-content:space-between;align-items:center;padding:10px 6px;border-bottom:1px solid #eee}
+.icons button{border:none;background:none;color:#666;font-size:24px;padding:8px}
+.icons button.active{color:#111}
+#histPanel{display:none;background:#f5f5f5;border:1px solid #eee;border-radius:16px;margin:8px 0;padding:8px;max-height:220px;overflow-y:auto}
+.histItem{display:flex;justify-content:space-between;padding:12px 8px;border-bottom:1px solid #eee}
+.histItem .e{font-size:14px;color:#666}.histItem .r{font-size:16px;color:#FF6D00;font-weight:bold}
+#display{font-size:52px;text-align:right;padding:12px 4px;min-height:64px;word-break:break-all;color:#111}
+#histTop{font-size:13px;text-align:right;color:#888;min-height:16px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+.btn{height:64px;border:none;border-radius:32px;font-size:22px;color:#111;background:#F2F2F2}
+.btn:active{transform:scale(.96)}
+.op{color:#FF6D00!important}.c-red{color:#FF5252!important}.eq{background:#FF6D00!important;color:#fff!important}
+.small{font-size:11px;color:#999;text-align:center;margin-top:10px}
 .convTop{display:flex;align-items:center;gap:8px;padding:8px 2px}
-.convTop button{background:transparent;border:none;color:#fff;font-size:26px}.convTop b{flex:1;font-size:19px;font-weight:400}
-.convTop .menuBtn{font-size:14px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);padding:8px 12px;border-radius:20px}
-.catrow{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
-.catrow button{border:none;background:rgba(255,255,255,.15);color:#fff;padding:8px 11px;border-radius:20px;white-space:nowrap;font-size:14px}
-.catrow button.active{background:#FF9800!important;color:#fff!important}
-.fromLine{display:flex;justify-content:space-between;align-items:center;padding:12px 2px}
-.fromLine button{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:12px;color:#fff;font-size:17px;padding:10px 12px}
-.fromLine .v{font-size:28px}.fromLine .u{font
+.convTop button{background:none;border:none;color:#111;font-size:26px}.convTop b{flex:1;font-size:19px;font-weight:400}
+.convTop .menuBtn{font-size:14px;background:#F2F2F2;border:1px solid #eee;padding:8px 12px;border-radius:20px;color:#111}
+.catrow{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+.catrow button{border:none;background:none;color:#888;padding:8px 11px;border-radius:20px;white-space:nowrap}
+.catrow button.active{background:#FF6D00;color:#fff}
+.fromLine,.toLine{display:flex;justify-content:space-between;align-items:center;padding:14px 2px}
+.fromLine button,.toLine button{background:#F2F2F2;border:1px solid #eee;border-radius:12px;color:#111;font-size:17px;padding:10px 12px}
+.fromLine .v{font-size:28px;color:#111}.toLine .r{font-size:26px;color:#111}
+.popup{position:fixed;left:12px;right:12px;bottom:12px;background:#fff;border:1px solid #eee;border-radius:18px;padding:8px;z-index:99;max-height:62vh;overflow-y:auto;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.popupTitle{display:flex;justify-content:space-between;padding:12px;font-weight:bold;color:#111}
+.popupTitle button{background:none;border:none;color:#111;font-size:18px}
+.popup button.item{display:flex;justify-content:space-between;width:100%;background:none;border:none;color:#111;padding:14px 12px;font-size:17px;text-align:left}
+.popup button.item.sel{color:#FF6D00;background:#FFF3E0}
+.tipRow{display:flex;justify-content:space-between;padding:13px 2px;border-bottom:1px solid #eee}
+.tipPill{background:#F2F2F2;padding:7px 12px;border-radius:20px;font-size:13px;color:#111}
+.convEmpty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;gap:12px}
+.convEmpty .big{font-size:20px;font-weight:bold;color:#111}.convEmpty .sub{font-size:13px;color:#888;line-height:1.5}
+.convEmpty .tapBtn{background:#FF6D00;color:#fff;border:none;padding:14px 22px;border-radius:25px;font-size:16px;font-weight:bold}
+.swapBtn{width:44px;height:44px;border-radius:50%;background:#F2F2F2;border:1px solid #eee;font-size:20px;color:#111}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="topBar">DB CALCULATOR V2</div>
+<div class="icons" id="calcIcons">
+<button id="icHist" onclick="toggleHistoryPanel()">&#128336;</button>
+<button onclick="openConv()">&#8942;</button>
+</div>
+<div class="convTop" id="convHdr" style="display:none"><button onclick="showCalc()">‹</button><b>Unit converter</b><button class="menuBtn" onclick="openMenuList()">☰ Menu</button></div>
+
+<div id="viewCalc">
+<div id="histPanel">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px"><b>History</b><button onclick="clearHist()" style="background:#F2F2F2;color:#111;border:none;padding:7px 12px;border-radius:20px;font-size:12px">Clear history</button></div>
+<div id="histList"></div>
+<p style="font-size:11px;color:#999;text-align:center;padding:8px">Tap any history to reuse it</p>
+</div>
+<div id="histTop"></div><div id="display">0</div>
+<div class="grid">
+<button class="btn c-red" onclick="clr()">C</button><button class="btn" onclick="smartBracket()">()</button><button class="btn" onclick="addOp('%')">%</button><button class="btn op" onclick="addOp('/')">÷</button>
+<button class="btn" onclick="addNum('7')">7</button><button class="btn" onclick="addNum('8')">
