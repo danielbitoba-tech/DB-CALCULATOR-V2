@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
+</script>
 <title>DB CALCULATOR V2</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
