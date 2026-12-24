@@ -1,89 +1,102 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>DB CALCULATOR V2</title>
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DB CALCULATOR V2</title>
 <style>
-body{margin:0;background:#000;color:#fff;font-family:Arial;padding:12px}
-h2{margin:5px 0}.top{display:flex;justify-content:space-between;align-items:center}
-#light{background:#222;color:#fff;border:0;border-radius:25px;padding:10px 18px}
-#box{border:2px solid #444;border-radius:8px;min-height:90px;padding:12px;margin:14px 0;text-align:right;background:#111}
-#expr{color:#aaa;min-height:22px;word-break:break-all}
-#input{font-size:52px;font-weight:bold;word-break:break-all}
-.tabs{display:flex;gap:8px;margin:10px 0}.tabs button{flex:1;padding:12px;border-radius:25px;border:0;background:#222;color:#fff}
-.tabs .on{background:#00c853;color:#000;font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.grid button{height:72px;border:0;border-radius:50%;font-size:24px;color:#fff}
-.c1{background:#2196f3}.c2{background:#9c27b0}.c3{background:#e91e63}.c4{background:#00bcd4}.c5{background:#4caf50}.c6{background:#ff9800}.c7{background:#673ab7}.c8{background:#f44336}.dark{background:#222}
-select,input{width:100%;padding:14px;margin:8px 0;font-size:18px;border-radius:8px}
-.scroll{height:110px;overflow-y:scroll;scroll-snap-type:y mandatory;background:#111;border:2px solid #333;border-radius:8px;text-align:center}
-.scroll div{height:36px;line-height:36px;scroll-snap-align:center;font-size:20px}
-.row{display:flex;gap:12px}.row>div{flex:1}
-.formula{background:#111;padding:12px;margin:8px 0;border-radius:8px}
-.hide{display:none}
+*{box-sizing:border-box}body{margin:0;background:#fff8ec;color:#111;font-family:Arial;padding:14px}
+.head{display:flex;justify-content:space-between;align-items:center}
+.logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(#ce1126 33%,#fcd116 33% 66%,#006b3f 66%);display:grid;place-items:center;font-size:28px}
+h2{margin:0}.v2{background:#ce1126;color:#fff;padding:3px 8px;border-radius:12px;font-size:13px}
+.stripe{height:7px;background:linear-gradient(90deg,#ce1126 33%,#fcd116 33% 66%,#006b3f 66%);border-radius:9px;margin:12px 0}
+#box{background:#06351f;color:#fff;border-radius:18px;padding:16px;min-height:135px;text-align:right;position:relative;overflow:hidden}
+#box:before{content:"★";position:absolute;left:35%;top:8px;font-size:110px;color:#000;opacity:.55}
+#expr,#hist{position:relative;color:#ddd}#input{position:relative;font-size:52px;font-weight:bold}
+#usd{position:relative;color:#fcd116;font-weight:bold}
+.tabs{display:flex;gap:6px;margin:14px 0}.tabs button{flex:1;padding:12px 2px;border:0;border-radius:22px;background:#eee;font-weight:bold}
+.tabs .on{background:#111;color:#fff;border-bottom:4px solid #ce1126}
+.card{background:#fff;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 10px #ddd}
+.row{display:flex;gap:10px;align-items:center}.row>div{flex:1}
+input,select{width:100%;padding:13px;font-size:18px;border-radius:10px;border:1px solid #ccc}
+.green{background:#e6f4ec;border:2px solid #006b3f}.swap{width:48px;height:48px;border-radius:50%;border:0;background:#006b3f;color:#fff;font-size:22px;flex:none!important}
+.scroll{height:150px;overflow-y:scroll;scroll-snap-type:y mandatory;text-align:center;background:#fff8ec;border-radius:12px}
+.scroll div{height:50px;line-height:50px;font-size:20px;scroll-snap-align:center}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.grid button{height:64px;border:0;border-radius:16px;font-size:23px;background:#fff;box-shadow:0 2px 6px #ddd}
+.red{color:#ce1126!important;font-weight:bold}.op{background:#006b3f!important;color:#fff}.eq{background:#fcd116!important;font-weight:bold}
+.hide{display:none}.formula{background:#fff;padding:12px;margin:7px 0;border-radius:10px}
 </style></head><body>
-<div class="top"><h2>🧮 DB CALCULATOR<br>V2</h2><button id="light" onclick="document.body.style.background=document.body.style.background=='white'?'#000':'white'">🌙/☀️ Light</button></div>
 
-<!-- FIX 1: RECTANGULAR INPUT BOX -->
-<div id="box"><div id="expr"></div><div id="input">0</div></div>
+<div class="head"><div class="row"><div class="logo">★</div><div><h2>DB CALCULATOR <span class="v2">V2</span></h2><small>Ghana 🇬🇭 Converter • Tip • fx</small></div></div><div>🕐 ⋮</div></div>
+<div class="stripe"></div>
+
+<div id="box"><div id="expr">Standard • GHS → USD 🇺🇸</div><div id="input">0</div><div id="usd">GHS = $0.00 USD</div><div id="hist"></div></div>
 
 <div class="tabs">
 <button id="t1" class="on" onclick="show(1)">Calculator</button>
-<button id="t2" onclick="show(2)">fx Scientific</button>
-<button id="t3" onclick="show(3)">Converter / Tip</button>
+<button id="t2" onclick="show(2)">Converter ⇄</button>
+<button id="t3" onclick="show(3)">% Tip</button>
+<button id="t4" onclick="show(4)">fx Formulas</button>
 </div>
 
-<div id="p1"><div class="grid" id="keys"></div></div>
+<div id="p1"><div class="grid" id="keys"></div>
+<div class="grid" id="sci"></div></div>
 
-<div id="p2" class="hide">
-<div class="grid" id="sci"></div>
-<h3>fx Formulas</h3><div id="formulas"></div>
-</div>
+<div id="p2" class="hide"><div class="card">
+<h3>Currency Converter <small style="color:green">● Live Rate</small></h3>
+<p><b>1 USD = <span id="rateTxt">15.42</span> GHS</b></p>
+<label>Rate, change am if e change</label><input id="rate" type="number" step="0.01" value="15.42" oninput="conv()">
+<div class="row" style="margin-top:10px">
+<div><b>GHS 🇬🇭 Ghana Cedi</b><input class="green" id="ghs" type="number" value="1250" oninput="conv(1)"></div>
+<button class="swap" onclick="swap()">⇄</button>
+<div><b>USD 🇺🇸 US Dollar</b><input id="usdIn" type="number" oninput="conv(2)"></div>
+</div><p id="convTxt"></p></div>
 
-<div id="p3" class="hide">
-<h3>Unit Converter</h3>
-<select id="unit" onchange="conv()"><option value="100">Area: a → m²</option><option value="1000">Length: km → m</option><option value="1000">Mass: kg → g</option><option value="60">Time: hour → min</option></select>
-<input id="uval" type="number" value="1" oninput="conv()"><h2 id="ures">100</h2>
+<div class="card"><h3>Unit Converter</h3>
+<select id="unit" onchange="uconv()"><option value="1000">km → m</option><option value="100">m → cm</option><option value="1000">kg → g</option><option value="10000">ha → m²</option><option value="100">a → m²</option><option value="60">hour → min</option></select>
+<input id="uval" type="number" value="1" oninput="uconv()"><h2 id="ures"></h2></div></div>
 
-<!-- FIX 3: TIP SCROLL UP / DOWN -->
-<h3>Tip</h3><label>Subtotal</label><input id="sub" type="number" value="1" oninput="tip()">
-<div class="row">
-<div><p>Tip % ↕ scroll</p><div class="scroll" id="tipScroll" onscroll="tip()"></div></div>
-<div><p>People ↕ scroll</p><div class="scroll" id="peopleScroll" onscroll="tip()"></div></div>
-</div>
-<h3 id="tipOut"></h3>
-</div>
+<div id="p3" class="hide"><div class="card">
+<h3><span style="color:#ce1126">%</span> Tip Calculator</h3><p>Scroll to select percentage ↕</p>
+<label>Bill Amount GHS</label><input id="bill" type="number" value="1250" oninput="tip()">
+<div class="row"><div><p><b>Tip % ↕ Scroll</b></p><div class="scroll" id="tipScroll" onscroll="tip()"></div></div>
+<div><p><b>People ↕ Scroll</b></p><div class="scroll" id="peopleScroll" onscroll="tip()"></div></div></div>
+<h3 id="tipOut"></h3></div></div>
+
+<div id="p4" class="hide"><h3>fx Formulas</h3><div id="formulas"></div></div>
 
 <script>
-let exp="";
-const inp=document.getElementById('input'),ex=document.getElementById('expr');
-function draw(){inp.textContent=exp||"0";ex.textContent=exp}
-function add(v){exp+=v;draw()}
-function calc(){try{let e=exp.replace(/π/g,'Math.PI').replace(/e/g,'Math.E').replace(/\^/g,'**')
-.replace(/sin\(/g,'Math.sin(Math.PI/180*').replace(/cos\(/g,'Math.cos(Math.PI/180*').replace(/tan\(/g,'Math.tan(Math.PI/180*')
-.replace(/√\(/g,'Math.sqrt(').replace(/log\(/g,'Math.log10(').replace(/ln\(/g,'Math.log(');
-let r=eval(e);ex.textContent=exp+" =";exp=""+(+r.toFixed(10));inp.textContent=exp}catch(e){inp.textContent="Error"}}
-let keys=["C","()","%","÷","7","8","9","×","4","5","6","-","1","2","3","+","+/-","0",".","="];
-keys.forEach((k,i)=>{let b=document.createElement('button');b.textContent=k;b.className='c'+(i%8+1);
-b.onclick=()=>{if(k=='C')exp="";else if(k=='=')calc();else if(k=='()')add(exp.endsWith('(')?')':'(');
-else if(k=='+/-')exp=exp.startsWith('-')?exp.slice(1):'-'+exp;
-else add(k.replace('÷','/').replace('×','*'));draw()};keysEl=document.getElementById('keys');keysEl.appendChild(b)});
+let exp="",hist=[];const inp=document.getElementById('input'),ex=document.getElementById('expr');
+function draw(){inp.textContent=exp||"0";let n=parseFloat(exp)||0;
+document.getElementById('usd').textContent="GHS "+n.toLocaleString()+" = $"+(n/(+rate.value||15.42)).toFixed(2)+" USD"}
+function fact(n){return n<=1?1:n*fact(n-1)}
+function calc(){try{let e=exp.replace(/(\d+)!/g,'fact($1)').replace(/π/g,'Math.PI').replace(/\^/g,'**')
+.replace(/√\(/g,'Math.sqrt(').replace(/sin\(/g,'Math.sin(Math.PI/180*').replace(/cos\(/g,'Math.cos(Math.PI/180*')
+.replace(/tan\(/g,'Math.tan(Math.PI/180*').replace(/log\(/g,'Math.log10(').replace(/ln\(/g,'Math.log(');
+let r=+eval(e).toFixed(10);hist.unshift(exp+" = "+r);ex.textContent=exp+" =";
+document.getElementById('hist').innerHTML=hist.slice(0,2).join("<br>");exp=""+r;draw()}catch(e){inp.textContent="Error"}}
+["C","⌫","%","÷","7","8","9","×","4","5","6","-","1","2","3","+",".","0","🇬🇭","="].forEach(k=>{
+let b=document.createElement('button');b.textContent=k;
+if("÷×-+".includes(k))b.className="op";if(k=="=")b.className="eq";if(k=="C")b.className="red";
+b.onclick=()=>{if(k=="C")exp="";else if(k=="⌫")exp=exp.slice(0,-1);else if(k=="=")calc();
+else if(k=="🇬🇭")alert("Ghana 🇬🇭 DB CALCULATOR V2");else exp+=k.replace("÷","/").replace("×","*");draw()};
+keys.appendChild(b)});
+["sin(","cos(","tan(","π","√(","x²","x^y","log(","ln(","e","(",")","!","1/x"].forEach(k=>{
+let b=document.createElement('button');b.textContent=k;b.style.height="50px";b.style.fontSize="17px";
+b.onclick=()=>{exp+=k=="x²"?"^2":k=="x^y"?"^":k=="1/x"?"1/(":k;draw()};sci.appendChild(b)});
 
-/* FIX 2: MORE fx */
-let sci=["sin(","cos(","tan(","π","√(","x²","x^y","log(","ln(","e","(",")","asin(","acos(","atan(","1/x","x³","³√(","10^","!","sinh(","cosh(","tanh(","⌫"];
-sci.forEach((k,i)=>{let b=document.createElement('button');b.textContent=k;b.className='c'+(i%8+1);
-b.onclick=()=>{if(k=='⌫')exp=exp.slice(0,-1);else if(k=='x²')add('^2');else if(k=='x³')add('^3');
-else if(k=='x^y')add('^');else if(k=='1/x')add('1/(');else if(k=='10^')add('10^');
-else if(k=='³√(')add('√(');else add(k);draw()};document.getElementById('sci').appendChild(b)});
-
-let F=["sin²θ + cos²θ = 1","tanθ = sinθ / cosθ","a² + b² = c²  (Pythagoras)","Area circle = πr²","Circumference = 2πr","Quadratic: x = (-b ± √(b²-4ac)) / 2a","log(ab)=log a + log b","ln(eˣ)=x","e^(iπ)+1=0","Speed = Distance / Time","Force F = ma","Energy E = mc²","Ohm: V = IR","Power P = VI","Simple Interest = PRT/100","Compound: A=P(1+r)ⁿ","Slope m=(y₂-y₁)/(x₂-x₁)","Distance=√((x₂-x₁)²+(y₂-y₁)²)","Volume sphere=4/3πr³","BMI=kg/m²"];
-document.getElementById('formulas').innerHTML=F.map(f=>`<div class="formula">${f}</div>`).join('');
-
-function show(n){[1,2,3].forEach(i=>{document.getElementById('p'+i).classList.toggle('hide',i!=n);document.getElementById('t'+i).classList.toggle('on',i==n)})}
-function conv(){document.getElementById('ures').textContent=document.getElementById('uval').value*document.getElementById('unit').value}
-
-for(let i=0;i<=99;i++)document.getElementById('tipScroll').innerHTML+=`<div>${i}%</div>`;
-for(let i=1;i<=99;i++)document.getElementById('peopleScroll').innerHTML+=`<div>${i}</div>`;
-document.getElementById('tipScroll').scrollTop=15*36;
-function tip(){let p=Math.round(document.getElementById('tipScroll').scrollTop/36);
-let people=Math.round(document.getElementById('peopleScroll').scrollTop/36)+1;
-let s=+document.getElementById('sub').value||0,t=s*p/100;
-document.getElementById('tipOut').innerHTML=`Tip ${p}% = ${t.toFixed(2)}<br>Total = ${(s+t).toFixed(2)}<br>People ${people} • Each = ${((s+t)/people).toFixed(2)}`}
-setTimeout(tip,300);draw();
+function show(n){[1,2,3,4].forEach(i=>{document.getElementById('p'+i).classList.toggle('hide',i!=n);document.getElementById('t'+i).classList.toggle('on',i==n)})}
+function conv(w){rateTxt.textContent=rate.value;if(w==2)ghs.value=(usdIn.value*rate.value).toFixed(2);
+else usdIn.value=(ghs.value/rate.value).toFixed(2);
+convTxt.innerHTML="GHS "+(+ghs.value).toLocaleString()+" = <b>$"+(+usdIn.value).toLocaleString()+" USD</b>";draw()}
+function swap(){let x=ghs.value;ghs.value=(usdIn.value*rate.value).toFixed(2);conv(1)}
+function uconv(){ures.textContent=(uval.value*unit.value).toLocaleString()}
+for(let i=0;i<=50;i+=5)tipScroll.innerHTML+="<div>"+i+"%</div>";
+for(let i=1;i<=20;i++)peopleScroll.innerHTML+="<div>"+i+"</div>";
+tipScroll.scrollTop=3*50;
+function tip(){let p=Math.round(tipScroll.scrollTop/50)*5,people=Math.round(peopleScroll.scrollTop/50)+1;
+let b=+bill.value||0,t=b*p/100;tipOut.innerHTML=p+"% Selected<br>Bill: GHS "+b.toFixed(2)+
+"<br><span style='color:#ce1126'>Tip: GHS "+t.toFixed(2)+"</span><br><span style='color:#006b3f'>Total: GHS "+(b+t).toFixed(2)+
+" ≈ $"+((b+t)/rate.value).toFixed(2)+"</span><br>People "+people+" • Each GHS "+((b+t)/people).toFixed(2)}
+let F=["sin²θ + cos²θ = 1","tanθ = sinθ/cosθ","a²+b²=c²","Area circle = πr²","Circumference = 2πr","x=(-b±√(b²-4ac))/2a","log(ab)=log a+log b","Speed=Distance/Time","F=ma","E=mc²","V=IR","P=VI","Simple Interest=PRT/100","BMI=kg/m²","°F=°C×9/5+32"];
+formulas.innerHTML=F.map(f=>'<div class="formula">'+f+'</div>').join('');
+conv(1);uconv();setTimeout(tip,300);draw();
 </script></body></html>
