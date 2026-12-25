@@ -1,42 +1,50 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DB CALCULATOR V2</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#006b3f">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#006b3f">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff8ec;color:#111;font-family:Arial;padding:14px}
+*{box-sizing:border-box}
+body{margin:0;background:#fff8ec;color:#111;font-family:Arial;padding:14px}
 .head{display:flex;align-items:center;gap:12px}
-.logo{width:72px;height:48px;flex:0 0 72px;border:1px solid #ccc;background:linear-gradient(#ce1126 33.33%,#fcd116 33.33% 66.66%,#006b3f 66.66%);display:grid;place-items:center;font-size:26px;color:#000}
-h2{margin:0;font-size:21px}.v2{background:#ce1126;color:#fff;padding:3px 8px;border-radius:12px;font-size:13px}
+.logo{width:72px;height:48px;flex:0 0 72px;border:1px solid #ccc;background:linear-gradient(#ce1126 33.33%,#fcd116 33.33% 66.66%,#006b3f 66.66%);display:grid;place-items:center;font-size:26px}
+h2{margin:0;font-size:21px}
+.v2{background:#ce1126;color:#fff;padding:3px 8px;border-radius:12px;font-size:13px}
 .stripe{height:7px;background:linear-gradient(90deg,#ce1126 33%,#fcd116 33% 66%,#006b3f 66%);border-radius:9px;margin:12px 0}
 #box{background:#06351f;color:#fff;border-radius:18px;padding:16px;min-height:110px;display:flex;align-items:center;justify-content:flex-end}
 #input{font-size:50px;font-weight:bold;word-break:break-all;text-align:right}
-.tabs{display:flex;gap:6px;margin:14px 0;overflow-x:auto;padding-bottom:4px}.tabs button{flex:0 0 auto;padding:12px 16px;border:0;border-radius:22px;background:#eee;font-weight:bold;font-size:16px}
+.tabs{display:flex;gap:6px;margin:14px 0;overflow-x:auto}
+.tabs button{flex:0 0 auto;padding:12px 16px;border:0;border-radius:22px;background:#eee;font-weight:bold;font-size:16px}
 .tabs .on{background:#111;color:#fff;border-bottom:4px solid #ce1126}
-.card{background:#fff;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 10px #ddd}.row{display:flex;gap:10px}.row>div{flex:1}
+.card{background:#fff;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 10px #ddd}
+.row{display:flex;gap:10px}.row>div{flex:1}
 input,select{width:100%;padding:13px;font-size:17px;border-radius:10px;border:1px solid #ccc;margin:6px 0}
 .scroll{height:150px;overflow-y:scroll;scroll-snap-type:y mandatory;text-align:center;background:#fff8ec;border:2px solid #fcd116;border-radius:12px}
 .scroll div{height:50px;line-height:50px;font-size:20px;scroll-snap-align:center}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.grid button{height:62px;border:0;border-radius:16px;font-size:24px;background:#fff;box-shadow:0 2px 6px #ddd}
-.red{color:#ce1126!important;font-weight:bold}.op{background:#006b3f!important;color:#fff}.eq{background:#fcd116!important;font-weight:bold}
-.hide{display:none}.formula{background:#fff;padding:12px;margin:7px 0;border-radius:10px;font-size:17px}
-.menu{display:flex;gap:8px}.menu button{flex:1;padding:13px;border:0;border-radius:14px;background:#eee;font-weight:bold}.menu .on{background:#006b3f;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.grid button{height:62px;border:0;border-radius:16px;font-size:24px;background:#fff;box-shadow:0 2px 6px #ddd}
+.red{color:#ce1126!important;font-weight:bold}
+.op{background:#006b3f!important;color:#fff}
+.eq{background:#fcd116!important;font-weight:bold}
+.hide{display:none}
+.formula{background:#fff;padding:12px;margin:7px 0;border-radius:10px;font-size:17px}
+.menu{display:flex;gap:8px}
+.menu button{flex:1;padding:13px;border:0;border-radius:14px;background:#eee;font-weight:bold}
+.menu .on{background:#006b3f;color:#fff}
 .bigbtn{width:100%;padding:14px;border:0;border-radius:12px;font-weight:bold;font-size:16px}
 canvas{width:100%;background:#fff;border-radius:14px;border:1px solid #ddd}
 .fhead{color:#fff;padding:14px;border-radius:14px;font-size:20px;font-weight:bold;margin:18px 0 10px}
 #fxBox{background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 10px #ddd;touch-action:pan-y}
-.fxhead{display:flex;justify-content:space-between;align-items:center}.fxhead b{color:#ce1126;font-size:18px}
-#fxSwipe{background:#fcd116;border:0;border-radius:12px;padding:10px 16px;font-weight:bold;font-size:16px}
+.fxhead{display:flex;justify-content:space-between;align-items:center}
+.fxhead b{color:#ce1126}
+#fxSwipe{background:#fcd116;border:0;border-radius:12px;padding:10px 16px;font-weight:bold}
 .fxgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:10px}
-.fxgrid button{height:48px;border:0;border-radius:14px;background:#fff3cd;font-size:16px;font-weight:bold;padding:2px}
-.dots{text-align:center;margin-top:8px;color:#ccc;letter-spacing:6px}.dots .on{color:#ce1126}
-.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
-.ggrid button{padding:14px 6px;border:0;border-radius:14px;font-weight:bold;font-size:15px}
+.fxgrid button{height:48px;border:0;border-radius:14px;background:#fff3cd;font-weight:bold;padding:2px}
+.dots{text-align:center;margin-top:8px;color:#ccc;letter-spacing:6px}
+.dots .on{color:#ce1126}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ggrid button{padding:14px 6px;border:0;border-radius:14px;font-weight:bold}
 </style></head><body>
 <div class="head"><div class="logo">★</div><h2>DB CALCULATOR <span class="v2">VERSION 2</span></h2></div>
 <div class="stripe"></div>
 <div id="box"><div id="input">0</div></div>
-<div class="tabs">
-<button id="t1" class="on" onclick="show(1)">🧮 Calculator</button>
-<button id="t2" onclick="show(2)">⇄ Converter</button>
-<button id="t3" onclick="show(3)">% Tip</button>
-<button id="t4" onclick="show(4)">📐 Formulas</button>
