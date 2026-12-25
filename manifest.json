@@ -1,14 +1,13 @@
 {
   "name": "DB CALCULATOR VERSION 2",
   "short_name": "DB Calculator",
-  "description": "Ghana Calculator, Currency Converter, Tip Calculator and Scientific Formulas. Made by Daniel Bitoba.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "description": "Calculator, Converter, Tip, Formulas, Graph and History",
+  "start_url": ".",
+  "scope": ".",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#fff8ec",
   "theme_color": "#006b3f",
-  "lang": "en",
   "icons": [
     {
       "src": "icon-192.png",
