@@ -170,3 +170,41 @@ touchX=null;
 .forEach(k=>{
 let b=document.createElement('button');b.textContent=k;
 if(["÷","×","−","+"].includes(k))b.class
+let currencies=[
+["Ghana Cedi 🇬🇭",15.42],["United States Dollar 🇺🇸",1],
+["Nigeria Naira 🇳🇬",1550],["Kenya Shilling 🇰🇪",129],
+["South Africa Rand 🇿🇦",18.2],["United Kingdom Pound 🇬🇧",0.79],
+["Euro 🇪🇺",0.92],["Canada Dollar 🇨🇦",1.36],
+["Australia Dollar 🇦🇺",1.52],["Japan Yen 🇯🇵",155],
+["China Yuan 🇨🇳",7.2],["India Rupee 🇮🇳",83.5],
+["UAE Dirham 🇦🇪",3.67],["Saudi Riyal 🇸🇦",3.75],
+["Switzerland Franc 🇨🇭",0.88],["Brazil Real 🇧🇷",5.1],
+["Mexico Peso 🇲🇽",17],["South Korea Won 🇰🇷",1360],
+["Turkey Lira 🇹🇷",32],["Egypt Pound 🇪🇬",48],
+["Morocco Dirham 🇲🇦",10],["Ivory Coast CFA 🇨🇮",603],
+["Senegal CFA 🇸🇳",603],["Cameroon CFA 🇨🇲",603],
+["Liberia Dollar 🇱🇷",193],["Sierra Leone Leone 🇸🇱",22700],
+["Gambia Dalasi 🇬🇲",68],["Togo CFA 🇹🇬",603],
+["Benin CFA 🇧🇯",603],["Burkina Faso CFA 🇧🇫",603]
+];
+currencies.forEach((c,i)=>{
+fromCur.innerHTML+=`<option value="${i}">${c[0]}</option>`;
+toCur.innerHTML+=`<option value="${i}">${c[0]}</option>`;
+});
+fromCur.value=0;toCur.value=1;
+function currency(){
+let a=+amount.value||0,f=currencies[fromCur.value],t=currencies[toCur.value];
+curOut.innerHTML=a.toLocaleString()+" "+f[0]+"<br>= "+
+(a/f[1]*t[1]).toLocaleString(undefined,{maximumFractionDigits:2})+" "+t[0];
+}
+function swapCur(){
+let x=fromCur.value;fromCur.value=toCur.value;toCur.value=x;currency();
+}
+
+let units=[
+["Length: Kilometer to Meter",1000],["Length: Meter to Centimeter",100],
+["Length: Mile to Kilometer",1.609],["Length: Inch to Centimeter",2.54],
+["Length: Foot to Meter",0.3048],["Weight: Kilogram to Gram",1000],
+["Weight: Tonne to Kilogram",1000],["Weight: Pound to Kilogram",0.4536],
+["Area: Hectare to Square Meter",10000],["Area: Acre to Square Meter",4046.86],
+["Area: Are to Square Meter",100],["Volume:
