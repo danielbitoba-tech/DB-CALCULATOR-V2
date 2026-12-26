@@ -246,6 +246,16 @@ Tap to WhatsApp Me
 </style>
 <script>setInterval(()=>{let s=document.getElementById('fSolver'),l=document.getElementById('fList');if(s&&l)l.style.display=s.classList.contains('hide')?'':'none'},300);</script>
  <script>setInterval(()=>{let d=document.querySelectorAll('#p4 button');let x=[...d].find(t=>t.textContent.includes('Back to Formulas'));if(!x)return;let open=x.offsetParent!==null;for(let b of d){if(b===x)continue;b.style.setProperty('display',open?'none':'block','important')}},300);</script>
+<script>
+let gt=[...document.querySelectorAll('div,button')].filter(e=>['Linear','Quadratic','Cubic','Quartic','Reciprocal','Exponential','Log','Sin','Cos','Tan','Abs','Sqrt'].includes(e.textContent.trim()));
+let gl=gt[0].parentElement,gh=gl.previousElementSibling;
+let gb=document.createElement('button');
+gb.textContent='← Back to Graph Types';
+gb.style.cssText='display:none;width:100%;padding:14px;background:#008c50;color:#fff;font-size:18px;margin:10px 0;border:0;border-radius:6px';
+gl.after(gb);
+gt.forEach(e=>e.addEventListener('click',()=>{gl.style.display='none';if(gh)gh.style.display='none';gb.style.display='block'}));
+gb.onclick=()=>{gl.style.display='';if(gh)gh.style.display='';gb.style.display='none'};
+</script>
 </body>
 </html>
 
