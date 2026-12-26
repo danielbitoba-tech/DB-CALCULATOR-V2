@@ -1,129 +1,114 @@
-<!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DB CALCULATOR V2</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#006b3f">
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DB CALCULATOR VERSION 2</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#006b3f">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#fff8ec;color:#111;font-family:Arial;padding:14px}
-.head{display:flex;align-items:center;gap:12px}
-.logo{width:72px;height:48px;flex:0 0 72px;border:1px solid #ccc;background:linear-gradient(#ce1126 33.33%,#fcd116 33.33% 66.66%,#006b3f 66.66%);display:grid;place-items:center;font-size:26px}
-h2{margin:0;font-size:21px}
-.v2{background:#ce1126;color:#fff;padding:3px 8px;border-radius:12px;font-size:13px}
-.stripe{height:7px;background:linear-gradient(90deg,#ce1126 33%,#fcd116 33% 66%,#006b3f 66%);border-radius:9px;margin:12px 0}
-#box{background:#06351f;color:#fff;border-radius:18px;padding:16px;min-height:110px;display:flex;align-items:center;justify-content:flex-end}
-#input{font-size:50px;font-weight:bold;word-break:break-all;text-align:right}
-.tabs{display:flex;gap:6px;margin:14px 0;overflow-x:auto}
-.tabs button{flex:0 0 auto;padding:12px 16px;border:0;border-radius:22px;background:#eee;font-weight:bold;font-size:16px}
-.tabs .on{background:#111;color:#fff;border-bottom:4px solid #ce1126}
-.card{background:#fff;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 10px #ddd}
-.row{display:flex;gap:10px}.row>div{flex:1}
-input,select{width:100%;padding:13px;font-size:17px;border-radius:10px;border:1px solid #ccc;margin:6px 0}
-.scroll{height:150px;overflow-y:scroll;scroll-snap-type:y mandatory;text-align:center;background:#fff8ec;border:2px solid #fcd116;border-radius:12px}
-.scroll div{height:50px;line-height:50px;font-size:20px;scroll-snap-align:center}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
-.grid button{height:62px;border:0;border-radius:16px;font-size:24px;background:#fff;box-shadow:0 2px 6px #ddd}
-.red{color:#ce1126!important;font-weight:bold}
-.op{background:#006b3f!important;color:#fff}
-.eq{background:#fcd116!important;font-weight:bold}
-.hide{display:none}
-.formula{background:#fff;padding:12px;margin:7px 0;border-radius:10px;font-size:17px}
-.menu{display:flex;gap:8px}
-.menu button{flex:1;padding:13px;border:0;border-radius:14px;background:#eee;font-weight:bold}
-.menu .on{background:#006b3f;color:#fff}
-.bigbtn{width:100%;padding:14px;border:0;border-radius:12px;font-weight:bold;font-size:16px}
-canvas{width:100%;background:#fff;border-radius:14px;border:1px solid #ddd}
-.fhead{color:#fff;padding:14px;border-radius:14px;font-size:20px;font-weight:bold;margin:18px 0 10px}
-#fxBox{background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 10px #ddd;touch-action:pan-y}
-.fxhead{display:flex;justify-content:space-between;align-items:center}
-.fxhead b{color:#ce1126}
-#fxSwipe{background:#fcd116;border:0;border-radius:12px;padding:10px 16px;font-weight:bold}
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#fff8e6;padding:10px}
+.head{display:flex;align-items:center;gap:10px}.flag{font-size:42px}
+h2{margin:0}.v2{background:#ce1126;color:#fff;border-radius:20px;padding:3px 12px;font-weight:bold;display:inline-block}
+.stripe{height:7px;background:linear-gradient(90deg,#ce1126 33%,#fcd116 33% 66%,#006b3f 66%);border-radius:5px;margin:10px 0}
+#box{background:#003d24;color:#fff;border-radius:18px;padding:25px;text-align:right;font-size:48px;min-height:105px;word-break:break-all}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0}.tabs button{border:0;border-radius:25px;padding:13px 18px;font-weight:bold;background:#eee;white-space:nowrap}
+.tabs .on{background:#111;color:#fff}.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 8px #0002}
+.row{display:flex;gap:8px}.row>*{flex:1}input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #ccc;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+.grid button{padding:19px 0;font-size:22px;border:0;border-radius:14px;background:#f1f1f1;font-weight:bold}
+.red{background:#ffe1e1!important;color:#ce1126}.op{background:#fff3cd!important}.eq{background:#006b3f!important;color:#fff}
+.hide{display:none!important}.formula{background:#f7f7f7;padding:11px;border-radius:9px;margin:7px 0}
+.menu{display:flex;gap:8px;margin-bottom:12px}.menu button{flex:1;padding:12px;border:0;border-radius:12px;font-weight:bold}
+.menu .on{background:#111;color:#fff}.bigbtn{width:100%;padding:14px;border:0;border-radius:12px;background:#fcd116;font-weight:bold;margin-top:10px}
+canvas{width:100%;background:#fff;border-radius:12px}.fhead{font-weight:bold;margin:14px 0 5px}
+#fxBox{margin-top:12px}.fxhead{display:flex;justify-content:space-between;align-items:center}
+.fxhead b{color:#ce1126}.fxhead button{background:#fcd116;border:0;border-radius:10px;padding:10px 16px;font-weight:bold}
 .fxgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:10px}
-.fxgrid button{height:48px;border:0;border-radius:14px;background:#fff3cd;font-weight:bold;padding:2px}
-.dots{text-align:center;margin-top:8px;color:#ccc;letter-spacing:6px}
-.dots .on{color:#ce1126}
-.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.ggrid button{padding:14px 6px;border:0;border-radius:14px;font-weight:bold}
+.fxgrid button{padding:14px 0;border:0;border-radius:10px;background:#e8f5ee;font-weight:bold}
+.dots{text-align:center;font-size:22px}.dots span{color:#bbb}.dots .on{color:#ce1126}
+.scroll{height:150px;overflow-y:scroll;scroll-snap-type:y mandatory;text-align:center;border:1px solid #ddd;border-radius:12px}
+.scroll div{height:50px;line-height:50px;scroll-snap-align:center;font-size:20px;font-weight:bold}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ggrid button{padding:13px;border:0;border-radius:10px;font-weight:bold}
+footer{text-align:center;font-weight:bold;padding:16px}
 </style></head><body>
-<div class="head"><div class="logo">★</div><h2>DB CALCULATOR <span class="v2">VERSION 2</span></h2></div>
-<div class="stripe"></div>
-<div id="box"><div id="input">0</div></div>
+<div class="head"><div class="flag">🇬🇭</div><div><h2>DB CALCULATOR</h2><span class="v2">VERSION 2</span></div></div>
+<div class="stripe"></div><div id="box"><div id="input">0</div></div>
 <div class="tabs">
 <button id="t1" class="on" onclick="show(1)">🧮 Calculator</button>
 <button id="t2" onclick="show(2)">⇄ Converter</button>
 <button id="t3" onclick="show(3)">% Tip</button>
 <button id="t4" onclick="show(4)">📐 Formulas</button>
 <button id="t5" onclick="show(5)">📈 Graph</button>
-<button id="t6" onclick="show(6)">🕘 History</button>
-</div>
+<button id="t6" onclick="show(6)">🕘 History</button></div>
 
-<div id="p1">
-<div id="fxBox">
-<div class="fxhead"><b id="fxTitle">fx Scientific Page 1</b>
-<button id="fxSwipe" onclick="fxPage()">⇄ Swipe</button></div>
-<div class="fxgrid" id="fx1"></div>
-<div class="fxgrid hide" id="fx2"></div>
-<div class="dots"><span id="dot1" class="on">●</span><span id="dot2">●</span></div>
-</div>
-<div class="grid" id="keys"></div>
-</div>
-
-<div id="p2" class="hide">
-<div class="menu">
-<button id="mCur" class="on" onclick="convMenu(1)">💱 Currency</button>
-<button id="mUnit" onclick="convMenu(2)">📏 Units</button>
-</div>
-<div id="c1" class="card"><h3>Currency Converter</h3>
-Amount<input id="amount" type="number" value="1250" oninput="currency()">
-From<select id="fromCur" onchange="currency()"></select>
-To<select id="toCur" onchange="currency()"></select>
-<button class="eq bigbtn" onclick="swapCur()">Swap Currencies ⇄</button>
-<h2 id="curOut"></h2><p>Rates are approximate.</p></div>
-<div id="c2" class="card hide"><h3>Unit Converter</h3>
-Select Converter<select id="unit" onchange="unitConv()"></select>
-Enter Value<input id="uval" type="number" value="1" oninput="unitConv()">
-<h2 id="ures"></h2></div>
-</div>
-
-<div id="p3" class="hide"><div class="card">
-<h3>Tip Calculator</h3><p>Scroll 01% to 99%.</p>
-Bill Amount GH₵<input id="bill" type="number" value="1250" oninput="tip()">
-<div class="row">
-<div><b>Tip % 01-99</b><div class="scroll" id="tipScroll" onscroll="tip()"></div></div>
-<div><b>People 01-99</b><div class="scroll" id="peopleScroll" onscroll="tip()"></div></div>
-</div><h3 id="tipOut"></h3></div></div>
-
-<div id="p4" class="hide">
-<div class="fhead" style="background:#ce1126">📐 MATHS FORMULAS</div><div id="maths"></div>
-<div class="fhead" style="background:#006b3f">🔬 SCIENCE FORMULAS</div><div id="science"></div>
-</div>
-
-<div id="p5" class="hide"><div class="card"><h3>Graph</h3>
-Function y =<input id="gx" value="x^2">
-<button class="eq bigbtn" onclick="graph()">Draw Graph</button>
-<canvas id="cv" width="640" height="520" style="margin-top:12px"></canvas>
-<h3 style="color:#ce1126">Tap formula to plot:</h3>
-<div class="ggrid" id="gFormulas"></div></div></div>
-
-<div id="p6" class="hide"><div class="card"><h3>History</h3>
-<div id="histList">No calculation yet.</div>
-<button class="bigbtn" style="background:#ce1126;color:#fff" onclick="clearHist()">Clear History</button>
+<div id="p1" class="card">
+<div id="fxBox"><div class="fxhead"><b id="fxTitle">fx Scientific Page 1</b>
+<button onclick="fxPage()">⇄ Swipe</button></div>
+<div id="fx1" class="fxgrid">
+<button onclick="add('sin(')">sin</button><button onclick="add('cos(')">cos</button><button onclick="add('tan(')">tan</button>
+<button onclick="add('asin(')">sin⁻¹</button><button onclick="add('acos(')">cos⁻¹</button><button onclick="add('atan(')">tan⁻¹</button>
+<button onclick="add('log(')">log</button><button onclick="add('ln(')">ln</button><button onclick="add('√(')">√</button>
+<button onclick="add('∛(')">∛</button><button onclick="add('π')">π</button><button onclick="add('e')">e</button></div>
+<div id="fx2" class="fxgrid hide">
+<button onclick="add('^2')">x²</button><button onclick="add('^3')">x³</button><button onclick="add('^')">xʸ</button>
+<button onclick="add('1/(')">1/x</button><button onclick="add('abs(')">|x|</button><button onclick="add('!')">!</button>
+<button onclick="add('exp(')">EXP</button><button onclick="add('(')">(</button><button onclick="add(')')">)</button>
+<button onclick="setDeg(1)">DEG</button><button onclick="setDeg(0)">RAD</button><button onclick="add('/100')">%</button></div>
+<div class="dots"><span id="dot1" class="on">●</span> <span id="dot2">●</span></div></div>
+<div class="grid">
+<button class="red" onclick="clr()">C</button><button onclick="back()">⌫</button><button onclick="add('/100')">%</button><button class="op" onclick="add('/')">÷</button>
+<button onclick="add('7')">7</button><button onclick="add('8')">8</button><button onclick="add('9')">9</button><button class="op" onclick="add('*')">×</button>
+<button onclick="add('4')">4</button><button onclick="add('5')">5</button><button onclick="add('6')">6</button><button class="op" onclick="add('-')">−</button>
+<button onclick="add('1')">1</button><button onclick="add('2')">2</button><button onclick="add('3')">3</button><button class="op" onclick="add('+')">+</button>
+<button onclick="add('.')">.</button><button onclick="add('0')">0</button><button onclick="sign()">+/-</button><button class="eq" onclick="calc()">=</button>
 </div></div>
 
-<div style="text-align:center;margin:28px 0;color:#555">
-<div class="stripe"></div><b>MADE BY DANIEL BITOBA</b><br>🇬🇭</div>
+<div id="p2" class="card hide"><div class="menu">
+<button id="mCur" class="on" onclick="convMenu(1)">💱 Currency</button>
+<button id="mUnit" onclick="convMenu(2)">📏 Units</button></div>
+<div id="c1"><input id="amount" type="number" value="100" oninput="currency()">
+<p>From</p><select id="fromCur" onchange="currency()"></select>
+<button class="bigbtn" onclick="swapCur()">⇅ Swap</button>
+<p>To</p><select id="toCur" onchange="currency()"></select>
+<h3 id="curOut"></h3></div>
+<div id="c2" class="hide"><select id="unit" onchange="unitConv()"></select>
+<p>Value</p><input id="uval" type="number" value="1" oninput="unitConv()"><h3 id="ures"></h3></div></div>
+
+<div id="p3" class="card hide"><p>Bill Amount GH₵</p>
+<input id="bill" type="number" value="100" oninput="tip()">
+<div class="row"><div><p>Tip %</p><div id="tipScroll" class="scroll" onscroll="tip()"></div></div>
+<div><p>People</p><div id="peopleScroll" class="scroll" onscroll="tip()"></div></div></div>
+<h3 id="tipOut"></h3></div>
+
+<div id="p4" class="card hide"><div class="fhead">📐 Mathematics</div><div id="maths"></div>
+<div class="fhead">🔬 Science</div><div id="science"></div></div>
+
+<div id="p5" class="card hide"><div class="row"><input id="gx" value="x^2">
+<button class="bigbtn" style="margin:0" onclick="graph()">Draw</button></div>
+<canvas id="cv" width="640" height="520"></canvas>
+<div class="fhead">Graph Formulas</div><div id="gFormulas" class="ggrid"></div></div>
+
+<div id="p6" class="card hide"><div id="histList">No calculation yet.</div>
+<button class="bigbtn" onclick="clearHist()">Clear History</button></div>
+<div class="stripe"></div><footer>MADE BY DANIEL BITOBA<br>🇬🇭</footer>
+
 <script>
 let exp="",hist=[],deg=true,fxNow=1;
+let input=document.getElementById('input');
 function pretty(s){return s.replace(/\*/g,"×").replace(/\//g,"÷").replace(/-/g,"−")}
 function draw(){input.textContent=pretty(exp||"0")}
+function add(v){exp+=v;draw()} function clr(){exp="";draw()}
+function back(){exp=exp.slice(0,-1);draw()}
+function sign(){exp=exp.startsWith("-")?exp.slice(1):"-"+exp;draw()}
+function setDeg(d){deg=!!d;fxTitle.textContent="fx Scientific "+(deg?"DEG":"RAD")}
+function fxPage(){fxNow=fxNow==1?2:1;
+fx1.classList.toggle('hide',fxNow!=1);fx2.classList.toggle('hide',fxNow!=2);
+dot1.classList.toggle('on',fxNow==1);dot2.classList.toggle('on',fxNow==2);
+fxTitle.textContent="fx Scientific Page "+fxNow}
+let tx=null;fxBox.addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+fxBox.addEventListener('touchend',e=>{if(tx!==null&&Math.abs(e.changedTouches[0].clientX-tx)>50)fxPage();tx=null});
+function fact(n){return n<=1?1:n*fact(n-1)}
 function drawHist(){histList.innerHTML=hist.length?hist.map(h=>'<div class="formula">'+h+'</div>').join(''):"No calculation yet."}
 function clearHist(){hist=[];drawHist()}
-function fact(n){return n<=1?1:n*fact(n-1)}
 function calc(){try{
-let e=exp.replace(/(\d+)!/g,'fact($1)')
-.replace(/π/g,'Math.PI').replace(/\be\b/g,'Math.E')
-.replace(/\^/g,'**')
-.replace(/√\(/g,'Math.sqrt(').replace(/∛\(/g,'Math.cbrt(')
+let e=exp.replace(/(\d+)!/g,'fact($1)').replace(/π/g,'Math.PI').replace(/\be\b/g,'Math.E')
+.replace(/\^/g,'**').replace(/√\(/g,'Math.sqrt(').replace(/∛\(/g,'Math.cbrt(')
 .replace(/asin\(/g,'ASIN(').replace(/acos\(/g,'ACOS(').replace(/atan\(/g,'ATAN(')
 .replace(/sin\(/g,deg?'Math.sin(Math.PI/180*':'Math.sin(')
 .replace(/cos\(/g,deg?'Math.cos(Math.PI/180*':'Math.cos(')
@@ -133,195 +118,50 @@ let e=exp.replace(/(\d+)!/g,'fact($1)')
 .replace(/ATAN\(/g,deg?'(180/Math.PI*Math.atan(':'Math.atan(')
 .replace(/log\(/g,'Math.log10(').replace(/ln\(/g,'Math.log(')
 .replace(/abs\(/g,'Math.abs(').replace(/exp\(/g,'Math.exp(');
-let r=+eval(e).toFixed(10);
-hist.unshift(pretty(exp)+" = "+r);exp=""+r;draw();drawHist();
+let r=+eval(e).toFixed(10);hist.unshift(pretty(exp)+" = "+r);exp=""+r;draw();drawHist();
 }catch(err){input.textContent="Error"}}
-
-let fxPages=[
-[["sin","sin("],["cos","cos("],["tan","tan("],["sin⁻¹","asin("],["cos⁻¹","acos("],["tan⁻¹","atan("],
-["log","log("],["ln","ln("],["√","√("],["∛","∛("],["π","π"],["e","e"]],
-[["x²","^2"],["x³","^3"],["xʸ","^"],["1/x","1/("],["|x|","abs("],["!","!"],
-["EXP","exp("],["(","("],[")",")"],["DEG","DEG"],["RAD","RAD"],["%","/100"]]
-];
-fxPages.forEach((page,pi)=>page.forEach(([label,val])=>{
-let b=document.createElement('button');b.textContent=label;
-b.onclick=()=>{
-if(val=="DEG"){deg=true;fxTitle.textContent="fx Scientific DEG"}
-else if(val=="RAD"){deg=false;fxTitle.textContent="fx Scientific RAD"}
-else{exp+=val;draw()}};
-document.getElementById('fx'+(pi+1)).appendChild(b);
-}));
-function fxPage(){
-fxNow=fxNow==1?2:1;
-fx1.classList.toggle('hide',fxNow!=1);
-fx2.classList.toggle('hide',fxNow!=2);
-dot1.classList.toggle('on',fxNow==1);
-dot2.classList.toggle('on',fxNow==2);
-fxTitle.textContent="fx Scientific Page "+fxNow;
-}
-let touchX=null;
-fxBox.addEventListener('touchstart',e=>touchX=e.touches[0].clientX);
-fxBox.addEventListener('touchend',e=>{
-if(touchX!==null&&Math.abs(e.changedTouches[0].clientX-touchX)>50)fxPage();
-touchX=null;
-});
-
-["C","⌫","%","÷","7","8","9","×","4","5","6","−","1","2","3","+",".","0","+/-","="]
-.forEach(k=>{
-let b=document.createElement('button');b.textContent=k;
-if(["÷","×","−","+"].includes(k))b.className="op";
-if(k=="=")b.className="eq";
-if(k=="C")b.className="red";
-b.onclick=()=>{
-if(k=="C")exp="";
-else if(k=="⌫")exp=exp.slice(0,-1);
-else if(k=="=")calc();
-else if(k=="+/-")exp=exp.startsWith("-")?exp.slice(1):"-"+exp;
-else if(k=="%")exp+="/100";
-else exp+=({"÷":"/","×":"*","−":"-"}[k]||k);
-draw()};
-keys.appendChild(b);
-});
-
-function show(n){
-[1,2,3,4,5,6].forEach(i=>{
+function show(n){[1,2,3,4,5,6].forEach(i=>{
 document.getElementById('p'+i).classList.toggle('hide',i!=n);
-document.getElementById('t'+i).classList.toggle('on',i==n);
-});
-if(n==5)graph();
-}
-function convMenu(n){
-c1.classList.toggle('hide',n!=1);
-c2.classList.toggle('hide',n!=2);
-mCur.classList.toggle('on',n==1);
-mUnit.classList.toggle('on',n==2);
-}
-let currencies=[
-["Ghana Cedi 🇬🇭",15.42],["United States Dollar 🇺🇸",1],
-["Nigeria Naira 🇳🇬",1550],["Kenya Shilling 🇰🇪",129],
-["South Africa Rand 🇿🇦",18.2],["United Kingdom Pound 🇬🇧",0.79],
-["Euro 🇪🇺",0.92],["Canada Dollar 🇨🇦",1.36],
-["Australia Dollar 🇦🇺",1.52],["Japan Yen 🇯🇵",155],
-["China Yuan 🇨🇳",7.2],["India Rupee 🇮🇳",83.5],
-["UAE Dirham 🇦🇪",3.67],["Saudi Riyal 🇸🇦",3.75],
-["Switzerland Franc 🇨🇭",0.88],["Brazil Real 🇧🇷",5.1],
-["Mexico Peso 🇲🇽",17],["South Korea Won 🇰🇷",1360],
-["Turkey Lira 🇹🇷",32],["Egypt Pound 🇪🇬",48],
-["Morocco Dirham 🇲🇦",10],["Ivory Coast CFA 🇨🇮",603],
-["Senegal CFA 🇸🇳",603],["Cameroon CFA 🇨🇲",603],
-["Liberia Dollar 🇱🇷",193],["Sierra Leone Leone 🇸🇱",22700],
-["Gambia Dalasi 🇬🇲",68],["Togo CFA 🇹🇬",603],
-["Benin CFA 🇧🇯",603],["Burkina Faso CFA 🇧🇫",603]
-];
-currencies.forEach((c,i)=>{
-fromCur.innerHTML+=`<option value="${i}">${c[0]}</option>`;
-toCur.innerHTML+=`<option value="${i}">${c[0]}</option>`;
-});
+document.getElementById('t'+i).classList.toggle('on',i==n)});if(n==5)graph()}
+function convMenu(n){c1.classList.toggle('hide',n!=1);c2.classList.toggle('hide',n!=2);
+mCur.classList.toggle('on',n==1);mUnit.classList.toggle('on',n==2)}
+let currencies=[["Ghana Cedi 🇬🇭",15.42],["United States Dollar 🇺🇸",1],["Nigeria Naira 🇳🇬",1550],["Kenya Shilling 🇰🇪",129],["South Africa Rand 🇿🇦",18.2],["United Kingdom Pound 🇬🇧",0.79],["Euro 🇪🇺",0.92],["Canada Dollar 🇨🇦",1.36],["Australia Dollar 🇦🇺",1.52],["Japan Yen 🇯🇵",155],["China Yuan 🇨🇳",7.2],["India Rupee 🇮🇳",83.5],["UAE Dirham 🇦🇪",3.67],["Saudi Riyal 🇸🇦",3.75],["Switzerland Franc 🇨🇭",0.88],["Brazil Real 🇧🇷",5.1],["Mexico Peso 🇲🇽",17],["South Korea Won 🇰🇷",1360],["Turkey Lira 🇹🇷",32],["Egypt Pound 🇪🇬",48],["Morocco Dirham 🇲🇦",10],["Ivory Coast CFA 🇨🇮",603],["Senegal CFA 🇸🇳",603],["Cameroon CFA 🇨🇲",603],["Liberia Dollar 🇱🇷",193],["Sierra Leone Leone 🇸🇱",22700],["Gambia Dalasi 🇬🇲",68],["Togo CFA 🇹🇬",603],["Benin CFA 🇧🇯",603],["Burkina Faso CFA 🇧🇫",603]];
+currencies.forEach((c,i)=>{fromCur.innerHTML+=`<option value="${i}">${c[0]}</option>`;toCur.innerHTML+=`<option value="${i}">${c[0]}</option>`});
 fromCur.value=0;toCur.value=1;
-function currency(){
-let a=+amount.value||0,f=currencies[fromCur.value],t=currencies[toCur.value];
-curOut.innerHTML=a.toLocaleString()+" "+f[0]+"<br>= "+
-(a/f[1]*t[1]).toLocaleString(undefined,{maximumFractionDigits:2})+" "+t[0];
-}
-function swapCur(){
-let x=fromCur.value;fromCur.value=toCur.value;toCur.value=x;currency();
-}
-let units=[
-["Length: Kilometer to Meter",1000],["Length: Meter to Centimeter",100],
-["Length: Mile to Kilometer",1.609],["Length: Inch to Centimeter",2.54],
-["Length: Foot to Meter",0.3048],["Weight: Kilogram to Gram",1000],
-["Weight: Tonne to Kilogram",1000],["Weight: Pound to Kilogram",0.4536],
-["Area: Hectare to Square Meter",10000],["Area: Acre to Square Meter",4046.86],
-["Area: Are to Square Meter",100],["Volume: Liter to Milliliter",1000],
-["Volume: Cubic Meter to Liter",1000],["Volume: Gallon to Liter",3.785],
-["Speed: km/h to m/s",0.2778],["Speed: mph to km/h",1.609],
-["Time: Hour to Minute",60],["Time: Hour to Second",3600],
-["Time: Day to Hour",24],["Time: Week to Day",7],
-["Data: Gigabyte to Megabyte",1000],["Data: Megabyte to Kilobyte",1000],
-["Temperature: Celsius to Fahrenheit",0],
-["Temperature: Fahrenheit to Celsius",-1]
-];
+function currency(){let a=+amount.value||0,f=currencies[fromCur.value],t=currencies[toCur.value];
+curOut.innerHTML=a.toLocaleString()+" "+f[0]+"<br>= "+(a/f[1]*t[1]).toLocaleString(undefined,{maximumFractionDigits:2})+" "+t[0]}
+function swapCur(){let x=fromCur.value;fromCur.value=toCur.value;toCur.value=x;currency()}
+let units=[["Length: Kilometer to Meter",1000],["Length: Meter to Centimeter",100],["Length: Mile to Kilometer",1.609],["Length: Inch to Centimeter",2.54],["Length: Foot to Meter",0.3048],["Weight: Kilogram to Gram",1000],["Weight: Tonne to Kilogram",1000],["Weight: Pound to Kilogram",0.4536],["Area: Hectare to Square Meter",10000],["Area: Acre to Square Meter",4046.86],["Area: Are to Square Meter",100],["Volume: Liter to Milliliter",1000],["Volume: Cubic Meter to Liter",1000],["Volume: Gallon to Liter",3.785],["Speed: km/h to m/s",0.2778],["Speed: mph to km/h",1.609],["Time: Hour to Minute",60],["Time: Hour to Second",3600],["Time: Day to Hour",24],["Time: Week to Day",7],["Data: Gigabyte to Megabyte",1000],["Data: Megabyte to Kilobyte",1000],["Temperature: Celsius to Fahrenheit",0],["Temperature: Fahrenheit to Celsius",-1]];
 units.forEach((u,i)=>unit.innerHTML+=`<option value="${i}">${u[0]}</option>`);
-function unitConv(){
-let u=units[unit.value],v=+uval.value||0;
+function unitConv(){let u=units[unit.value],v=+uval.value||0;
 let r=u[1]==0?v*9/5+32:u[1]==-1?(v-32)*5/9:v*u[1];
-ures.textContent=v+" = "+r.toLocaleString(undefined,{maximumFractionDigits:4})+" ("+u[0]+")";
-}
-for(let i=1;i<=99;i++){
-let n=String(i).padStart(2,'0');
-tipScroll.innerHTML+="<div>"+n+"%</div>";
-peopleScroll.innerHTML+="<div>"+n+" People</div>";
-}
-tipScroll.scrollTop=0;peopleScroll.scrollTop=0;
-function tip(){
-let p=Math.min(99,Math.max(1,Math.round(tipScroll.scrollTop/50)+1));
+ures.textContent=v+" = "+r.toLocaleString(undefined,{maximumFractionDigits:4})+" ("+u[0]+")"}
+for(let i=1;i<=99;i++){let n=String(i).padStart(2,'0');
+tipScroll.innerHTML+="<div>"+n+"%</div>";peopleScroll.innerHTML+="<div>"+n+" People</div>"}
+function tip(){let p=Math.min(99,Math.max(1,Math.round(tipScroll.scrollTop/50)+1));
 let people=Math.min(99,Math.max(1,Math.round(peopleScroll.scrollTop/50)+1));
 let b=+bill.value||0,t=b*p/100;
 tipOut.innerHTML="Tip: "+String(p).padStart(2,'0')+"%<br>Bill: GH₵ "+b.toFixed(2)+
 "<br><span style='color:#ce1126'>Tip Amount: GH₵ "+t.toFixed(2)+"</span>"+
 "<br><span style='color:#006b3f'>Total: GH₵ "+(b+t).toFixed(2)+"</span>"+
-"<br>People: "+people+"<br>Each Person: GH₵ "+((b+t)/people).toFixed(2);
-}
-let M=["a² + b² = c² (Pythagoras)","sin²θ + cos²θ = 1","tanθ = sinθ ÷ cosθ",
-"sinθ = Opposite ÷ Hypotenuse","cosθ = Adjacent ÷ Hypotenuse","tanθ = Opposite ÷ Adjacent",
-"A = πr² (Area of Circle)","C = 2πr (Circumference)","A = ½ × b × h (Triangle)",
-"A = l × w (Rectangle)","A = s² (Square)","P = 2(l + w)","P = 4s",
-"V = l × w × h (Cuboid)","V = s³ (Cube)","V = πr²h (Cylinder)",
-"V = 4/3 πr³ (Sphere)","Surface Area Sphere = 4πr²",
-"x = [-b ± √(b²-4ac)] ÷ 2a","Slope m = (y₂-y₁) ÷ (x₂-x₁)",
-"Distance = √[(x₂-x₁)²+(y₂-y₁)²]","Midpoint = [(x₁+x₂)÷2,(y₁+y₂)÷2]",
-"Simple Interest I = PRT ÷ 100","Amount A = P + I",
-"Percentage = Part ÷ Whole × 100","% Increase = Increase ÷ Original × 100",
-"% Decrease = Decrease ÷ Original × 100","Mean = Sum ÷ Number of Values",
-"(a+b)² = a²+2ab+b²","(a-b)² = a²-2ab+b²","a²-b² = (a+b)(a-b)",
-"log(ab)=log a+log b","log(a÷b)=log a-log b","log(aⁿ)=n log a"];
-let S=["Speed v = d ÷ t","Distance d = v × t","Time t = d ÷ v",
-"Acceleration a = (v-u) ÷ t","Force F = m × a","Weight W = m × g",
-"Momentum p = m × v","Work W = F × d","Power P = W ÷ t",
-"KE = ½mv²","PE = mgh","E = mc²","Density ρ = m ÷ V","Pressure p = F ÷ A",
-"V = I × R (Ohm's Law)","I = V ÷ R","R = V ÷ I","Electrical Power P = V × I",
-"Charge Q = I × t","Wave Speed v = f × λ","Frequency f = 1 ÷ T",
-"BMI = kg ÷ m²","°F = (°C×9/5)+32","°C = (°F-32)×5/9",
-"Moles n = Mass ÷ Molar Mass","Concentration = Moles ÷ Volume","pH = -log[H⁺]",
-"Photosynthesis: 6CO₂+6H₂O → C₆H₁₂O₆+6O₂",
-"Respiration: C₆H₁₂O₆+6O₂ → 6CO₂+6H₂O+Energy"];
+"<br>People: "+people+"<br>Each Person: GH₵ "+((b+t)/people).toFixed(2)}
+let M=["a² + b² = c² (Pythagoras)","sin²θ + cos²θ = 1","tanθ = sinθ ÷ cosθ","sinθ = Opposite ÷ Hypotenuse","cosθ = Adjacent ÷ Hypotenuse","tanθ = Opposite ÷ Adjacent","A = πr² (Area of Circle)","C = 2πr (Circumference)","A = ½ × b × h (Triangle)","A = l × w (Rectangle)","A = s² (Square)","P = 2(l + w)","P = 4s","V = l × w × h (Cuboid)","V = s³ (Cube)","V = πr²h (Cylinder)","V = 4/3 πr³ (Sphere)","Surface Area Sphere = 4πr²","x = [-b ± √(b²-4ac)] ÷ 2a","Slope m = (y₂-y₁) ÷ (x₂-x₁)","Distance = √[(x₂-x₁)²+(y₂-y₁)²]","Midpoint = [(x₁+x₂)÷2,(y₁+y₂)÷2]","Simple Interest I = PRT ÷ 100","Amount A = P + I","Percentage = Part ÷ Whole × 100","% Increase = Increase ÷ Original × 100","% Decrease = Decrease ÷ Original × 100","Mean = Sum ÷ Number of Values","(a+b)² = a²+2ab+b²","(a-b)² = a²-2ab+b²","a²-b² = (a+b)(a-b)","log(ab)=log a+log b","log(a÷b)=log a-log b","log(aⁿ)=n log a"];
+let S=["Speed v = d ÷ t","Distance d = v × t","Time t = d ÷ v","Acceleration a = (v-u) ÷ t","Force F = m × a","Weight W = m × g","Momentum p = m × v","Work W = F × d","Power P = W ÷ t","KE = ½mv²","PE = mgh","E = mc²","Density ρ = m ÷ V","Pressure p = F ÷ A","V = I × R (Ohm's Law)","I = V ÷ R","R = V ÷ I","Electrical Power P = V × I","Charge Q = I × t","Wave Speed v = f × λ","Frequency f = 1 ÷ T","BMI = kg ÷ m²","°F = (°C×9/5)+32","°C = (°F-32)×5/9","Moles n = Mass ÷ Molar Mass","Concentration = Moles ÷ Volume","pH = -log[H⁺]","Photosynthesis: 6CO₂+6H₂O → C₆H₁₂O₆+6O₂","Respiration: C₆H₁₂O₆+6O₂ → 6CO₂+6H₂O+Energy"];
 maths.innerHTML=M.map(f=>'<div class="formula">'+f+'</div>').join('');
 science.innerHTML=S.map(f=>'<div class="formula">'+f+'</div>').join('');
-let GF=[["Linear: y=2x+3","2*x+3"],["Quadratic: y=x^2","x^2"],
-["Cubic: y=x^3","x^3"],["Square Root: y=sqrt(x)","sqrt(x)"],
-["Reciprocal: y=1/x","1/x"],["Absolute: y=|x|","abs(x)"],
-["Sine: y=sin(x)","sin(x)"],["Cosine: y=cos(x)","cos(x)"],
-["Tangent: y=tan(x)","tan(x)"],["Exponential: y=e^x","exp(x)"],
-["Log: y=log(x)","log(x)"],["Constant: y=5","5"]];
-GF.forEach(([label,val],i)=>{
-let b=document.createElement('button');b.textContent=label;
-b.style.background=i%2?"#dcf5e6":"#fff3cd";
-b.onclick=()=>{gx.value=val;graph();window.scrollTo(0,0)};
-gFormulas.appendChild(b);
-});
-function graph(){
-let x=cv.getContext('2d');
-x.clearRect(0,0,640,520);x.strokeStyle="#ddd";
+let GF=[["Linear: y=2x+3","2*x+3"],["Quadratic: y=x^2","x^2"],["Cubic: y=x^3","x^3"],["Square Root: y=sqrt(x)","sqrt(x)"],["Reciprocal: y=1/x","1/x"],["Absolute: y=|x|","abs(x)"],["Sine: y=sin(x)","sin(x)"],["Cosine: y=cos(x)","cos(x)"],["Tangent: y=tan(x)","tan(x)"],["Exponential: y=e^x","exp(x)"],["Log: y=log(x)","log(x)"],["Constant: y=5","5"]];
+GF.forEach(([label,val],i)=>{let b=document.createElement('button');b.textContent=label;
+b.style.background=i%2?"#dcf5e6":"#fff3cd";b.onclick=()=>{gx.value=val;graph();window.scrollTo(0,0)};gFormulas.appendChild(b)});
+function graph(){let x=cv.getContext('2d');x.clearRect(0,0,640,520);x.strokeStyle="#ddd";
 for(let i=0;i<=640;i+=32){x.beginPath();x.moveTo(i,0);x.lineTo(i,520);x.stroke()}
 for(let i=0;i<=520;i+=32){x.beginPath();x.moveTo(0,i);x.lineTo(640,i);x.stroke()}
-x.strokeStyle="#111";x.lineWidth=2;x.beginPath();
-x.moveTo(320,0);x.lineTo(320,520);x.moveTo(0,260);x.lineTo(640,260);x.stroke();
+x.strokeStyle="#111";x.lineWidth=2;x.beginPath();x.moveTo(320,0);x.lineTo(320,520);x.moveTo(0,260);x.lineTo(640,260);x.stroke();
 x.fillStyle="#111";x.font="18px Arial";x.fillText("y",328,22);x.fillText("x",618,252);
-let e=gx.value.replace(/\^/g,'**').replace(/(\d)x/g,'$1*x')
-.replace(/sin/g,'Math.sin').replace(/cos/g,'Math.cos').replace(/tan/g,'Math.tan')
-.replace(/sqrt/g,'Math.sqrt').replace(/abs/g,'Math.abs').replace(/exp/g,'Math.exp')
-.replace(/log/g,'Math.log10').replace(/ln/g,'Math.log');
-x.strokeStyle="#ce1126";x.lineWidth=3;x.beginPath();
-let started=false;
-for(let px=0;px<640;px++){
-let xv=(px-320)/32,yv;
-try{yv=eval(e.replace(/x/g,'('+xv+')'))}catch(err){yv=NaN}
-let py=260-yv*32;
-if(!isFinite(py)||py<-100||py>620){started=false;continue}
-if(!started){x.moveTo(px,py);started=true}else x.lineTo(px,py);
-}
-x.stroke();
-}
+let e=gx.value.replace(/\^/g,'**').replace(/(\d)x/g,'$1*x').replace(/sin/g,'Math.sin').replace(/cos/g,'Math.cos').replace(/tan/g,'Math.tan').replace(/sqrt/g,'Math.sqrt').replace(/abs/g,'Math.abs').replace(/exp/g,'Math.exp').replace(/log/g,'Math.log10').replace(/ln/g,'Math.log');
+x.strokeStyle="#ce1126";x.lineWidth=3;x.beginPath();let started=false;
+for(let px=0;px<640;px++){let xv=(px-320)/32,yv;try{yv=eval(e.replace(/x/g,'('+xv+')'))}catch(err){yv=NaN}
+let py=260-yv*32;if(!isFinite(py)||py<-100||py>620){started=false;continue}
+if(!started){x.moveTo(px,py);started=true}else x.lineTo(px,py)}x.stroke()}
 currency();unitConv();setTimeout(tip,300);draw();drawHist();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
