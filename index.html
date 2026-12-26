@@ -5,7 +5,7 @@
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#fff8e6;padding:4px}
 .wrap{max-width:430px;margin:auto}.head{display:flex;align-items:center;gap:8px}.flag{font-size:30px}
 h2{margin:0;font-size:19px}.v2{background:#ce1126;color:#fff;border-radius:20px;padding:2px 10px;font-weight:bold;display:inline-block;font-size:13px}
-.stripe{height:5px;background:linear-gradient(90deg,#ce1126 33%,#fcd116 33% 66%,#006b3f 66%);border-radius:5px;margin:5px 0}
+.stripe{heig8ht:5px;background:linear-gradient(90deg,#ce1126 33%,#fcd116 33% 66%,#006b3f 66%);border-radius:5px;margin:5px 0}
 #box{background:#003d24;color:#fff;border-radius:12px;padding:10px;text-align:right;font-size:30px;min-height:54px;word-break:break-all}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:5px 0}
 .tabs button{border:0;border-radius:25px;padding:7px 4px;font-weight:bold;background:#eee}
@@ -241,6 +241,8 @@ Tap to WhatsApp Me
   }#p4>div{margin:10px 0!important;padding:8px!important}
 </style><style>
 #p4 div{display:block!important;grid-template-rows:none!important;grid-auto-rows:auto!important;margin:0 0 10px!important;padding:10px!important;box-sizing:border-box!important}
-</style></body>
+</style><script>
+setInterval(()=>{let b=[...document.querySelectorAll('#p4 button')].find(x=>x.textContent.includes('Back to Formulas'));if(!b)return;let d=b;while(d.parentElement&&d.parentElement.id!='p4')d=d.parentElement;let open=b.offsetParent!==null;[...document.getElementById('p4').children].forEach(c=>{if(c!==d)c.style.display=open?'none':''})},300);
+</script></body>
 </html>
 
