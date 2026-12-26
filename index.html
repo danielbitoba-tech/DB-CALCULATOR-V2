@@ -236,14 +236,13 @@ Tap to WhatsApp Me
 #p4 button{display:block;width:100%;height:auto;min-height:54px;margin:8px 0;padding:12px;white-space:normal;line-height:1.45;text-align:left;position:static}
   }#p4 div{position:static}
 .card{overflow-y:auto}
-</style><style>
+</style></head>style>
 #p4,#p4 *{position:static!important;height:auto!important;max-height:none!important;overflow:visible!important;line-height:1.6!important;transform:none!important}
   }#p4>div{margin:10px 0!important;padding:8px!important}
-setInterval(()=>{let b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Back to Formulas'));if(!b)return;let open=b.offsetParent!==null;[...document.getElementById('p4').children].forEach(c=>{if(!c.contains(b))c.style.setProperty('display',open?'none':'block','important')})},200);
-</script><script>
+</style>
+<script>
 let fo=null;setInterval(()=>{let b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Back to Formulas'));if(!b)return;let open=b.offsetParent!==null;if(open===fo)return;fo=open;[...document.getElementById('p4').children].forEach(c=>{if(!c.contains(b))c.style.setProperty('display',open?'none':'block','important')})},300);
-</script><script>
-let fo=null;setInterval(()=>{let b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Back to Formulas'));if(!b)return;let open=b.offsetParent!==null;if(open===fo)return;fo=open;[...document.getElementById('p4').children].forEach(c=>{if(!c.contains(b))c.style.setProperty('display',open?'none':'block','important')})},300);
-</script></body>
+</script>
+</body>
 </html>
 
