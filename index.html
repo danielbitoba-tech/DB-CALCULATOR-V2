@@ -262,3 +262,28 @@ tipOut.innerHTML="Tip: "+String(p).padStart(2,'0')+"%<br>Bill: GH₵ "+b.toFixed
 "<br><span style='color:#006b3f'>Total: GH₵ "+(b+t).toFixed(2)+"</span>"+
 "<br>People: "+people+"<br>Each Person: GH₵ "+((b+t)/people).toFixed(2);
 }
+let M=["a² + b² = c² (Pythagoras)","sin²θ + cos²θ = 1","tanθ = sinθ ÷ cosθ",
+"sinθ = Opposite ÷ Hypotenuse","cosθ = Adjacent ÷ Hypotenuse","tanθ = Opposite ÷ Adjacent",
+"A = πr² (Area of Circle)","C = 2πr (Circumference)","A = ½ × b × h (Triangle)",
+"A = l × w (Rectangle)","A = s² (Square)","P = 2(l + w)","P = 4s",
+"V = l × w × h (Cuboid)","V = s³ (Cube)","V = πr²h (Cylinder)",
+"V = 4/3 πr³ (Sphere)","Surface Area Sphere = 4πr²",
+"x = [-b ± √(b²-4ac)] ÷ 2a","Slope m = (y₂-y₁) ÷ (x₂-x₁)",
+"Distance = √[(x₂-x₁)²+(y₂-y₁)²]","Midpoint = [(x₁+x₂)÷2,(y₁+y₂)÷2]",
+"Simple Interest I = PRT ÷ 100","Amount A = P + I",
+"Percentage = Part ÷ Whole × 100","% Increase = Increase ÷ Original × 100",
+"% Decrease = Decrease ÷ Original × 100","Mean = Sum ÷ Number of Values",
+"(a+b)² = a²+2ab+b²","(a-b)² = a²-2ab+b²","a²-b² = (a+b)(a-b)",
+"log(ab)=log a+log b","log(a÷b)=log a-log b","log(aⁿ)=n log a"];
+let S=["Speed v = d ÷ t","Distance d = v × t","Time t = d ÷ v",
+"Acceleration a = (v-u) ÷ t","Force F = m × a","Weight W = m × g",
+"Momentum p = m × v","Work W = F × d","Power P = W ÷ t",
+"KE = ½mv²","PE = mgh","E = mc²","Density ρ = m ÷ V","Pressure p = F ÷ A",
+"V = I × R (Ohm's Law)","I = V ÷ R","R = V ÷ I","Electrical Power P = V × I",
+"Charge Q = I × t","Wave Speed v = f × λ","Frequency f = 1 ÷ T",
+"BMI = kg ÷ m²","°F = (°C×9/5)+32","°C = (°F-32)×5/9",
+"Moles n = Mass ÷ Molar Mass","Concentration = Moles ÷ Volume","pH = -log[H⁺]",
+"Photosynthesis: 6CO₂+6H₂O → C₆H₁₂O₆+6O₂",
+"Respiration: C₆H₁₂O₆+6O₂ → 6CO₂+6H₂O+Energy"];
+maths.innerHTML=M.map(f=>'<div class="formula">'+f+'</div>').join('');
+science.innerHTML=S.map(f=>'<div class="formula">'+f+'</div>').join('');
