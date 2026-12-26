@@ -1,20 +1,8 @@
-{
-  "name": "DB CALCULATOR VERSION 2",
-  "short_name": "DB Calc V2",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#fff8e6",
-  "theme_color": "#006b3f",
-  "icons": [
+icons": [
     {
       "src": "IMG-20261226-WA9419.jpg",
-      "sizes": "192x192",
-      "type": "image/jpeg"
-    },
-    {
-      "src": "IMG-20261226-WA9419.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg"
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ]
-}
