@@ -241,8 +241,8 @@ Tap to WhatsApp Me
 #p4>div{margin:10px 0!important;padding:8px!important}
 .card{overflow-y:auto}
 </style>
-
- <script>setInterval(()=>{let d=document.querySelectorAll('#p4 button');let x=[...d].find(t=>t.textContent.includes('Back to Formulas'));if(!x)return;let open=x.offsetParent!==null;for(let b of d){if(b===x)continue;b.style.setProperty('display',open?'none':'block','important')}},300);
+<script>setInterval(()=>{let s=document.getElementById('fSolver'),l=document.getElementById('fList');if(s&&l)l.style.display=s.classList.contains('hide')?'':'none'},300);</script>
+ <script>setInterval(()=>{let d=document.querySelectorAll('#p4 button');let x=[...d].find(t=>t.textContent.includes('Back to Formulas'));if(!x)return;let open=x.offsetParent!==null;for(let b of d){if(b===x)continue;b.style.setProperty('display',open?'none':'block','important')}},300);</script>
 </body>
 </html>
 
