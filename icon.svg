@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="90" fill="#ffffff"/>
+  <circle cx="256" cy="256" r="205" fill="none" stroke="#006b3f" stroke-width="28"/>
+  <text x="256" y="300" font-family="Arial, sans-serif" font-size="170" font-weight="bold" fill="#006b3f" text-anchor="middle">DB</text>
+  <rect x="155" y="340" width="202" height="22" fill="#f7c948"/>
+  <rect x="155" y="370" width="202" height="22" fill="#ce1126"/>
+</svg>
