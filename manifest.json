@@ -1,7 +1,20 @@
-icons": [
+  "icons": [
     {
-      "src": "IMG-20261226-WA9419.jpg",
-      "sizes": "any",
+      "src": "IMG-20261226-WA5156.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]  "icons": [
+    {
+      "src": "IMG-20261226-WA0594.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "IMG-20261226-WA5156.jpg",
+      "sizes": "512x512",
       "type": "image/jpeg",
       "purpose": "any"
     }
