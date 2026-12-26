@@ -3,9 +3,9 @@ const FILES = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png"
-];
+  "./IMG-20261226-WA9419.jpg"
+  
+"./IMG-20261226-WA9419.jpg"
 
 self.addEventListener("install", e => {
   e.waitUntil(
