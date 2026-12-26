@@ -241,8 +241,6 @@ Tap to WhatsApp Me
 #p4>div{margin:10px 0!important;padding:8px!important}
 .card{overflow-y:auto}
 </style>
-let fo=null;setInterval(()=>{let b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Back to Formulas'));if(!b)return;let open=b.offsetParent!==null;if(open===fo)return;fo=open;[...document.getElementById('p4').children].forEach(c=>{if(!c.contains(b))c.style.setProperty('display',open?'none':'block','important')})},300);
-</script>
 </body>
 </html>
 
