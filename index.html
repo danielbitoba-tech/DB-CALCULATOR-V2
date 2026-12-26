@@ -196,3 +196,33 @@ c2.classList.toggle('hide',n!=2);
 mCur.classList.toggle('on',n==1);
 mUnit.classList.toggle('on',n==2);
 }
+let currencies=[
+["Ghana Cedi 🇬🇭",15.42],["United States Dollar 🇺🇸",1],
+["Nigeria Naira 🇳🇬",1550],["Kenya Shilling 🇰🇪",129],
+["South Africa Rand 🇿🇦",18.2],["United Kingdom Pound 🇬🇧",0.79],
+["Euro 🇪🇺",0.92],["Canada Dollar 🇨🇦",1.36],
+["Australia Dollar 🇦🇺",1.52],["Japan Yen 🇯🇵",155],
+["China Yuan 🇨🇳",7.2],["India Rupee 🇮🇳",83.5],
+["UAE Dirham 🇦🇪",3.67],["Saudi Riyal 🇸🇦",3.75],
+["Switzerland Franc 🇨🇭",0.88],["Brazil Real 🇧🇷",5.1],
+["Mexico Peso 🇲🇽",17],["South Korea Won 🇰🇷",1360],
+["Turkey Lira 🇹🇷",32],["Egypt Pound 🇪🇬",48],
+["Morocco Dirham 🇲🇦",10],["Ivory Coast CFA 🇨🇮",603],
+["Senegal CFA 🇸🇳",603],["Cameroon CFA 🇨🇲",603],
+["Liberia Dollar 🇱🇷",193],["Sierra Leone Leone 🇸🇱",22700],
+["Gambia Dalasi 🇬🇲",68],["Togo CFA 🇹🇬",603],
+["Benin CFA 🇧🇯",603],["Burkina Faso CFA 🇧🇫",603]
+];
+currencies.forEach((c,i)=>{
+fromCur.innerHTML+=`<option value="${i}">${c[0]}</option>`;
+toCur.innerHTML+=`<option value="${i}">${c[0]}</option>`;
+});
+fromCur.value=0;toCur.value=1;
+function currency(){
+let a=+amount.value||0,f=currencies[fromCur.value],t=currencies[toCur.value];
+curOut.innerHTML=a.toLocaleString()+" "+f[0]+"<br>= "+
+(a/f[1]*t[1]).toLocaleString(undefined,{maximumFractionDigits:2})+" "+t[0];
+}
+function swapCur(){
+let x=fromCur.value;fromCur.value=toCur.value;toCur.value=x;currency();
+}
