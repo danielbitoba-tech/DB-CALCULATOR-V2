@@ -112,3 +112,87 @@ Function y =<input id="gx" value="x^2">
 
 <div style="text-align:center;margin:28px 0;color:#555">
 <div class="stripe"></div><b>MADE BY DANIEL BITOBA</b><br>🇬🇭</div>
+<script>
+let exp="",hist=[],deg=true,fxNow=1;
+function pretty(s){return s.replace(/\*/g,"×").replace(/\//g,"÷").replace(/-/g,"−")}
+function draw(){input.textContent=pretty(exp||"0")}
+function drawHist(){histList.innerHTML=hist.length?hist.map(h=>'<div class="formula">'+h+'</div>').join(''):"No calculation yet."}
+function clearHist(){hist=[];drawHist()}
+function fact(n){return n<=1?1:n*fact(n-1)}
+function calc(){try{
+let e=exp.replace(/(\d+)!/g,'fact($1)')
+.replace(/π/g,'Math.PI').replace(/\be\b/g,'Math.E')
+.replace(/\^/g,'**')
+.replace(/√\(/g,'Math.sqrt(').replace(/∛\(/g,'Math.cbrt(')
+.replace(/asin\(/g,'ASIN(').replace(/acos\(/g,'ACOS(').replace(/atan\(/g,'ATAN(')
+.replace(/sin\(/g,deg?'Math.sin(Math.PI/180*':'Math.sin(')
+.replace(/cos\(/g,deg?'Math.cos(Math.PI/180*':'Math.cos(')
+.replace(/tan\(/g,deg?'Math.tan(Math.PI/180*':'Math.tan(')
+.replace(/ASIN\(/g,deg?'(180/Math.PI*Math.asin(':'Math.asin(')
+.replace(/ACOS\(/g,deg?'(180/Math.PI*Math.acos(':'Math.acos(')
+.replace(/ATAN\(/g,deg?'(180/Math.PI*Math.atan(':'Math.atan(')
+.replace(/log\(/g,'Math.log10(').replace(/ln\(/g,'Math.log(')
+.replace(/abs\(/g,'Math.abs(').replace(/exp\(/g,'Math.exp(');
+let r=+eval(e).toFixed(10);
+hist.unshift(pretty(exp)+" = "+r);exp=""+r;draw();drawHist();
+}catch(err){input.textContent="Error"}}
+
+let fxPages=[
+[["sin","sin("],["cos","cos("],["tan","tan("],["sin⁻¹","asin("],["cos⁻¹","acos("],["tan⁻¹","atan("],
+["log","log("],["ln","ln("],["√","√("],["∛","∛("],["π","π"],["e","e"]],
+[["x²","^2"],["x³","^3"],["xʸ","^"],["1/x","1/("],["|x|","abs("],["!","!"],
+["EXP","exp("],["(","("],[")",")"],["DEG","DEG"],["RAD","RAD"],["%","/100"]]
+];
+fxPages.forEach((page,pi)=>page.forEach(([label,val])=>{
+let b=document.createElement('button');b.textContent=label;
+b.onclick=()=>{
+if(val=="DEG"){deg=true;fxTitle.textContent="fx Scientific DEG"}
+else if(val=="RAD"){deg=false;fxTitle.textContent="fx Scientific RAD"}
+else{exp+=val;draw()}};
+document.getElementById('fx'+(pi+1)).appendChild(b);
+}));
+function fxPage(){
+fxNow=fxNow==1?2:1;
+fx1.classList.toggle('hide',fxNow!=1);
+fx2.classList.toggle('hide',fxNow!=2);
+dot1.classList.toggle('on',fxNow==1);
+dot2.classList.toggle('on',fxNow==2);
+fxTitle.textContent="fx Scientific Page "+fxNow;
+}
+let touchX=null;
+fxBox.addEventListener('touchstart',e=>touchX=e.touches[0].clientX);
+fxBox.addEventListener('touchend',e=>{
+if(touchX!==null&&Math.abs(e.changedTouches[0].clientX-touchX)>50)fxPage();
+touchX=null;
+});
+
+["C","⌫","%","÷","7","8","9","×","4","5","6","−","1","2","3","+",".","0","+/-","="]
+.forEach(k=>{
+let b=document.createElement('button');b.textContent=k;
+if(["÷","×","−","+"].includes(k))b.className="op";
+if(k=="=")b.className="eq";
+if(k=="C")b.className="red";
+b.onclick=()=>{
+if(k=="C")exp="";
+else if(k=="⌫")exp=exp.slice(0,-1);
+else if(k=="=")calc();
+else if(k=="+/-")exp=exp.startsWith("-")?exp.slice(1):"-"+exp;
+else if(k=="%")exp+="/100";
+else exp+=({"÷":"/","×":"*","−":"-"}[k]||k);
+draw()};
+keys.appendChild(b);
+});
+
+function show(n){
+[1,2,3,4,5,6].forEach(i=>{
+document.getElementById('p'+i).classList.toggle('hide',i!=n);
+document.getElementById('t'+i).classList.toggle('on',i==n);
+});
+if(n==5)graph();
+}
+function convMenu(n){
+c1.classList.toggle('hide',n!=1);
+c2.classList.toggle('hide',n!=2);
+mCur.classList.toggle('on',n==1);
+mUnit.classList.toggle('on',n==2);
+}
