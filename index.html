@@ -226,3 +226,39 @@ curOut.innerHTML=a.toLocaleString()+" "+f[0]+"<br>= "+
 function swapCur(){
 let x=fromCur.value;fromCur.value=toCur.value;toCur.value=x;currency();
 }
+let units=[
+["Length: Kilometer to Meter",1000],["Length: Meter to Centimeter",100],
+["Length: Mile to Kilometer",1.609],["Length: Inch to Centimeter",2.54],
+["Length: Foot to Meter",0.3048],["Weight: Kilogram to Gram",1000],
+["Weight: Tonne to Kilogram",1000],["Weight: Pound to Kilogram",0.4536],
+["Area: Hectare to Square Meter",10000],["Area: Acre to Square Meter",4046.86],
+["Area: Are to Square Meter",100],["Volume: Liter to Milliliter",1000],
+["Volume: Cubic Meter to Liter",1000],["Volume: Gallon to Liter",3.785],
+["Speed: km/h to m/s",0.2778],["Speed: mph to km/h",1.609],
+["Time: Hour to Minute",60],["Time: Hour to Second",3600],
+["Time: Day to Hour",24],["Time: Week to Day",7],
+["Data: Gigabyte to Megabyte",1000],["Data: Megabyte to Kilobyte",1000],
+["Temperature: Celsius to Fahrenheit",0],
+["Temperature: Fahrenheit to Celsius",-1]
+];
+units.forEach((u,i)=>unit.innerHTML+=`<option value="${i}">${u[0]}</option>`);
+function unitConv(){
+let u=units[unit.value],v=+uval.value||0;
+let r=u[1]==0?v*9/5+32:u[1]==-1?(v-32)*5/9:v*u[1];
+ures.textContent=v+" = "+r.toLocaleString(undefined,{maximumFractionDigits:4})+" ("+u[0]+")";
+}
+for(let i=1;i<=99;i++){
+let n=String(i).padStart(2,'0');
+tipScroll.innerHTML+="<div>"+n+"%</div>";
+peopleScroll.innerHTML+="<div>"+n+" People</div>";
+}
+tipScroll.scrollTop=0;peopleScroll.scrollTop=0;
+function tip(){
+let p=Math.min(99,Math.max(1,Math.round(tipScroll.scrollTop/50)+1));
+let people=Math.min(99,Math.max(1,Math.round(peopleScroll.scrollTop/50)+1));
+let b=+bill.value||0,t=b*p/100;
+tipOut.innerHTML="Tip: "+String(p).padStart(2,'0')+"%<br>Bill: GH₵ "+b.toFixed(2)+
+"<br><span style='color:#ce1126'>Tip Amount: GH₵ "+t.toFixed(2)+"</span>"+
+"<br><span style='color:#006b3f'>Total: GH₵ "+(b+t).toFixed(2)+"</span>"+
+"<br>People: "+people+"<br>Each Person: GH₵ "+((b+t)/people).toFixed(2);
+}
