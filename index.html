@@ -287,3 +287,41 @@ let S=["Speed v = d ÷ t","Distance d = v × t","Time t = d ÷ v",
 "Respiration: C₆H₁₂O₆+6O₂ → 6CO₂+6H₂O+Energy"];
 maths.innerHTML=M.map(f=>'<div class="formula">'+f+'</div>').join('');
 science.innerHTML=S.map(f=>'<div class="formula">'+f+'</div>').join('');
+let GF=[["Linear: y=2x+3","2*x+3"],["Quadratic: y=x^2","x^2"],
+["Cubic: y=x^3","x^3"],["Square Root: y=sqrt(x)","sqrt(x)"],
+["Reciprocal: y=1/x","1/x"],["Absolute: y=|x|","abs(x)"],
+["Sine: y=sin(x)","sin(x)"],["Cosine: y=cos(x)","cos(x)"],
+["Tangent: y=tan(x)","tan(x)"],["Exponential: y=e^x","exp(x)"],
+["Log: y=log(x)","log(x)"],["Constant: y=5","5"]];
+GF.forEach(([label,val],i)=>{
+let b=document.createElement('button');b.textContent=label;
+b.style.background=i%2?"#dcf5e6":"#fff3cd";
+b.onclick=()=>{gx.value=val;graph();window.scrollTo(0,0)};
+gFormulas.appendChild(b);
+});
+function graph(){
+let x=cv.getContext('2d');
+x.clearRect(0,0,640,520);x.strokeStyle="#ddd";
+for(let i=0;i<=640;i+=32){x.beginPath();x.moveTo(i,0);x.lineTo(i,520);x.stroke()}
+for(let i=0;i<=520;i+=32){x.beginPath();x.moveTo(0,i);x.lineTo(640,i);x.stroke()}
+x.strokeStyle="#111";x.lineWidth=2;x.beginPath();
+x.moveTo(320,0);x.lineTo(320,520);x.moveTo(0,260);x.lineTo(640,260);x.stroke();
+x.fillStyle="#111";x.font="18px Arial";x.fillText("y",328,22);x.fillText("x",618,252);
+let e=gx.value.replace(/\^/g,'**').replace(/(\d)x/g,'$1*x')
+.replace(/sin/g,'Math.sin').replace(/cos/g,'Math.cos').replace(/tan/g,'Math.tan')
+.replace(/sqrt/g,'Math.sqrt').replace(/abs/g,'Math.abs').replace(/exp/g,'Math.exp')
+.replace(/log/g,'Math.log10').replace(/ln/g,'Math.log');
+x.strokeStyle="#ce1126";x.lineWidth=3;x.beginPath();
+let started=false;
+for(let px=0;px<640;px++){
+let xv=(px-320)/32,yv;
+try{yv=eval(e.replace(/x/g,'('+xv+')'))}catch(err){yv=NaN}
+let py=260-yv*32;
+if(!isFinite(py)||py<-100||py>620){started=false;continue}
+if(!started){x.moveTo(px,py);started=true}else x.lineTo(px,py);
+}
+x.stroke();
+}
+currency();unitConv();setTimeout(tip,300);draw();drawHist();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
