@@ -242,6 +242,7 @@ Tap to WhatsApp Me
 .card{overflow-y:auto}
 </style>
 <script>
+ <script>let o=full;setInterval(()=>{let d=document.querySelectorAll('#p4 button');let x=[...d].find(t=>t.textContent.includes('Back to Formulas'));if(!x)return;let open=x.offsetParent!==null;for(let b of d){if(b===x)continue;b.style.setProperty('display',open?'none':'block','important')}},300);
 </body>
 </html>
 
