@@ -1,0 +1,158 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DB CALCULATOR V3</title><meta name="theme-color" content="#006b3f">
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#fff8e6;padding:6px}
+.wrap{max-width:430px;margin:auto;border:2px solid #006b3f;border-radius:16px;padding:8px;background:#fff}
+.head{display:flex;gap:8px;align-items:center}.flag{font-size:32px}h2{margin:0}
+.v{background:#ce1126;color:#fff;padding:2px 10px;border-radius:20px;font-weight:bold;font-size:13px}
+.stripe{height:5px;background:linear-gradient(90deg,#ce1126 33%,#fcd116 33% 66%,#006b3f 66%);margin:6px 0;border-radius:5px}
+#box{background:#003d24;color:#fff;border-radius:12px;padding:14px;text-align:right;font-size:32px;min-height:60px;word-break:break-all}
+#ans{font-size:16px;color:#fcd116;min-height:20px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:6px 0}
+button{cursor:pointer}.tabs button,.menu button{padding:9px 4px;border:1px solid #ccc;border-radius:20px;font-weight:bold;background:#eee}
+.on{background:#111!important;color:#fff!important}.hide{display:none!important}
+.card{border:1px solid #ddd;border-radius:12px;padding:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:5px}
+.grid button{padding:14px 0;font-size:20px;border:1px solid #ccc;border-radius:10px;background:#f1f1f1;font-weight:bold}
+.fx{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.fx button{padding:9px 0;border:0;border-radius:9px;background:#e8f5ee;font-weight:bold}
+.red{background:#ce1126!important;color:#fff}.op{background:#006b3f!important;color:#fff}.eq{background:#fcd116!important}
+input,select{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;font-size:16px;margin:4px 0}
+.big{width:100%;padding:14px;border:0;border-radius:12px;background:#006b3f;color:#fff;font-weight:bold;font-size:17px;margin:8px 0;display:block}
+.back{background:#fcd116;color:#111}.formula{width:100%;text-align:left;padding:10px;margin:5px 0;border:0;border-radius:10px;background:#f2f2f2;display:block}
+#fSolver{background:#e8f5ee;border:2px solid #006b3f;border-radius:12px;padding:12px}
+.row{display:flex;gap:8px}.row>*{flex:1}canvas{width:100%;background:#fff;border:1px solid #ddd;border-radius:12px}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ggrid button{padding:10px;border:0;border-radius:10px;font-weight:bold;background:#fff3cd}
+footer{text-align:center;font-weight:bold;padding:8px}.out{font-size:20px;font-weight:bold;color:#006b3f}
+</style></head><body><div class="wrap">
+<div class="head"><div class="flag">🇬🇭</div><div><h2>DB CALCULATOR</h2><span class="v">VERSION 3</span></div></div>
+<div class="stripe"></div><div id="box"><div id="ans"></div><div id="input">0</div></div>
+<div class="tabs">
+<button id="t1" class="on" onclick="show(1)">🧮 Calc</button><button id="t2" onclick="show(2)">⇄ Convert</button><button id="t3" onclick="show(3)">📐 Formulas</button>
+<button id="t4" onclick="show(4)">📈 Graph</button><button id="t5" onclick="show(5)">🛠 Tools</button><button id="t6" onclick="show(6)">🕘 History</button></div>
+
+<div id="p1" class="card">
+<div class="fx" id="fx"></div><div class="grid" id="keys"></div></div>
+
+<div id="p2" class="card hide">
+<h3>💱 Currency</h3><input id="amt" type="number" value="100" oninput="currency()">
+<select id="fromCur" onchange="currency()"></select><button class="big back" onclick="swapCur()">⇅ Swap</button>
+<select id="toCur" onchange="currency()"></select><p class="out" id="curOut"></p>
+<h3>📏 Units</h3><select id="unit" onchange="unitConv()"></select>
+<input id="uval" type="number" value="1" oninput="unitConv()"><p class="out" id="ures"></p></div>
+
+<div id="p3" class="card hide">
+<input id="fSearch" placeholder="🔍 Search formula..." oninput="drawFormulas()">
+<div id="fSolver" class="hide"></div><div id="fList"></div></div>
+
+<div id="p4" class="card hide">
+<div class="row"><input id="gx" value="x^2"><button class="big" style="margin:4px 0" onclick="graph()">Draw</button></div>
+<canvas id="cv" width="640" height="520"></canvas><h3>Tap graph type</h3><div class="ggrid" id="gList"></div></div>
+
+<div id="p5" class="card hide">
+<h3>% Tip Calculator</h3><p>Bill GH₵</p><input id="bill" type="number" value="100" oninput="tools()">
+<div class="row"><div><p>Tip %</p><input id="tipP" type="number" value="10" oninput="tools()"></div>
+<div><p>People</p><input id="people" type="number" value="2" oninput="tools()"></div></div><p class="out" id="tipOut"></p>
+<h3>🏦 Loan Calculator</h3><p>Amount GH₵</p><input id="loan" type="number" value="1000" oninput="tools()">
+<div class="row"><div><p>Interest % / year</p><input id="rate" type="number" value="10" oninput="tools()"></div>
+<div><p>Months</p><input id="months" type="number" value="12" oninput="tools()"></div></div><p class="out" id="loanOut"></p>
+<h3>🎂 Age Calculator</h3><input id="dob" type="date" onchange="tools()"><p class="out" id="ageOut"></p>
+<h3>⚖ BMI</h3><div class="row"><input id="kg" type="number" placeholder="Weight kg" oninput="tools()"><input id="m" type="number" step="0.01" placeholder="Height m" oninput="tools()"></div><p class="out" id="bmiOut"></p>
+</div>
+
+<div id="p6" class="card hide"><div id="histList">No calculation yet.</div>
+<button class="big" style="background:#ce1126" onclick="hist=[];drawHist()">Clear History</button></div>
+
+<div class="stripe"></div><footer>MADE BY DANIEL BITOBA 🇬🇭</footer>
+<a href="https://wa.me/233553066672?text=I%20want%20advertise%20on%20DB%20Calculator" style="display:block;background:#006b3f;color:#fff;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold">📢 Advertise Your Business Here<br>Tap to WhatsApp Me</a>
+</div>
+<script>
+let exp="",hist=[],deg=true,curF=null;
+const $=id=>document.getElementById(id);
+function show(n){for(let i=1;i<=6;i++){$('p'+i).classList.toggle('hide',i!=n);$('t'+i).classList.toggle('on',i==n)}if(n==4)graph()}
+function draw(){$('input').textContent=(exp||"0").replace(/\*/g,"×").replace(/\//g,"÷")}
+function add(v){exp+=v;draw();preview()}
+function fact(n){return n<=1?1:n*fact(n-1)}
+function evaluate(e){e=e.replace(/(\d+)!/g,'fact($1)').replace(/π/g,'Math.PI').replace(/\be\b/g,'Math.E').replace(/\^/g,'**').replace(/√\(/g,'Math.sqrt(').replace(/∛\(/g,'Math.cbrt(')
+.replace(/asin\(/g,'ASIN(').replace(/acos\(/g,'ACOS(').replace(/atan\(/g,'ATAN(')
+.replace(/sin\(/g,deg?'Math.sin(Math.PI/180*':'Math.sin(').replace(/cos\(/g,deg?'Math.cos(Math.PI/180*':'Math.cos(').replace(/tan\(/g,deg?'Math.tan(Math.PI/180*':'Math.tan(')
+.replace(/ASIN\(/g,deg?'(180/Math.PI*Math.asin(':'Math.asin(').replace(/ACOS\(/g,deg?'(180/Math.PI*Math.acos(':'Math.acos(').replace(/ATAN\(/g,deg?'(180/Math.PI*Math.atan(':'Math.atan(')
+.replace(/log\(/g,'Math.log10(').replace(/ln\(/g,'Math.log(').replace(/abs\(/g,'Math.abs(');return +eval(e).toFixed(10)}
+function preview(){try{$('ans').textContent=exp?"= "+evaluate(exp):""}catch(e){$('ans').textContent=""}}
+function calc(){try{let r=evaluate(exp);hist.unshift([exp,r]);exp=""+r;draw();$('ans').textContent="";drawHist()}catch(e){$('input').textContent="Error"}}
+function drawHist(){$('histList').innerHTML=hist.length?hist.map((h,i)=>`<button class="formula" onclick="exp='${h[1]}';show(1);draw()">${h[0]} = <b>${h[1]}</b></button>`).join(''):"No calculation yet."}
+let fxBtns=[["sin","sin("],["cos","cos("],["tan","tan("],["sin⁻¹","asin("],["cos⁻¹","acos("],["tan⁻¹","atan("],["log","log("],["ln","ln("],["√","√("],["∛","∛("],["π","π"],["e","e"],["x²","^2"],["x³","^3"],["xʸ","^"],["1/x","1/("],["|x|","abs("],["!","!"],["(","("],[")",")"],["DEG","DEG"],["RAD","RAD"],["Ans","ANS"],["%","/100"]];
+$('fx').innerHTML=fxBtns.map(b=>`<button onclick="fxClick('${b[1]}')">${b[0]}</button>`).join('');
+function fxClick(v){if(v=="DEG"){deg=true;$('ans').textContent="DEG"}else if(v=="RAD"){deg=false;$('ans').textContent="RAD"}else if(v=="ANS"){add(hist[0]?hist[0][1]:"0")}else add(v)}
+let keys=[["C","red","exp='';draw();preview()"],["⌫","","exp=exp.slice(0,-1);draw();preview()"],["%","","add('/100')"],["÷","op","add('/')"],
+["7","","add('7')"],["8","","add('8')"],["9","","add('9')"],["×","op","add('*')"],
+["4","","add('4')"],["5","","add('5')"],["6","","add('6')"],["−","op","add('-')"],
+["1","","add('1')"],["2","","add('2')"],["3","","add('3')"],["+","op","add('+')"],
+[".","","add('.')"],["0","","add('0')"],["+/-","","exp=exp.startsWith('-')?exp.slice(1):'-'+exp;draw()"],["=","eq","calc()"]];
+$('keys').innerHTML=keys.map(k=>`<button class="${k[1]}" onclick="${k[2]}">${k[0]}</button>`).join('');
+
+let currencies=[["Ghana Cedi 🇬🇭",15.42],["US Dollar 🇺🇸",1],["Nigeria Naira 🇳🇬",1550],["Kenya Shilling 🇰🇪",129],["South Africa Rand 🇿🇦",18.2],["UK Pound 🇬🇧",0.79],["Euro 🇪🇺",0.92],["Canada Dollar 🇨🇦",1.36],["Japan Yen 🇯🇵",155],["China Yuan 🇨🇳",7.2],["India Rupee 🇮🇳",83.5],["UAE Dirham 🇦🇪",3.67],["Ivory Coast CFA 🇨🇮",603],["Liberia Dollar 🇱🇷",193],["Egypt Pound 🇪🇬",48],["Brazil Real 🇧🇷",5.1]];
+currencies.forEach((c,i)=>{$('fromCur').innerHTML+=`<option value="${i}">${c[0]}</option>`;$('toCur').innerHTML+=`<option value="${i}">${c[0]}</option>`});
+$('fromCur').value=0;$('toCur').value=1;
+function currency(){let a=+$('amt').value||0,f=currencies[$('fromCur').value],t=currencies[$('toCur').value];
+$('curOut').innerHTML=a.toLocaleString()+" "+f[0]+"<br>= "+(a/f[1]*t[1]).toLocaleString(undefined,{maximumFractionDigits:2})+" "+t[0]}
+function swapCur(){let x=$('fromCur').value;$('fromCur').value=$('toCur').value;$('toCur').value=x;currency()}
+let units=[["Kilometer → Meter",1000],["Meter → Centimeter",100],["Mile → Kilometer",1.609],["Inch → Centimeter",2.54],["Kilogram → Gram",1000],["Pound → Kilogram",0.4536],["Liter → Milliliter",1000],["Gallon → Liter",3.785],["km/h → m/s",0.2778],["Hour → Minute",60],["Day → Hour",24],["GB → MB",1000],["Celsius → Fahrenheit",0],["Fahrenheit → Celsius",-1]];
+units.forEach((u,i)=>$('unit').innerHTML+=`<option value="${i}">${u[0]}</option>`);
+function unitConv(){let u=units[$('unit').value],v=+$('uval').value||0,r=u[1]==0?v*9/5+32:u[1]==-1?(v-32)*5/9:v*u[1];
+$('ures').textContent=v+" = "+r.toLocaleString(undefined,{maximumFractionDigits:4})+" ("+u[0]+")"}
+
+let F=[
+["📐 MATHS","Pythagoras","a²+b²=c²",["a","b"],(a,b)=>Math.hypot(a,b),"c"],
+["📐 MATHS","Area of Circle","A=πr²",["r"],r=>Math.PI*r*r,"A"],
+["📐 MATHS","Circumference","C=2πr",["r"],r=>2*Math.PI*r,"C"],
+["📐 MATHS","Area of Triangle","A=½bh",["b","h"],(b,h)=>.5*b*h,"A"],
+["📐 MATHS","Area of Rectangle","A=lw",["l","w"],(l,w)=>l*w,"A"],
+["📐 MATHS","Volume of Cylinder","V=πr²h",["r","h"],(r,h)=>Math.PI*r*r*h,"V"],
+["📐 MATHS","Volume of Sphere","V=4/3πr³",["r"],r=>4/3*Math.PI*r**3,"V"],
+["📐 MATHS","Simple Interest","I=PRT/100",["P","R","T"],(p,r,t)=>p*r*t/100,"I"],
+["📐 MATHS","Compound Interest","A=P(1+R/100)^T",["P","R","T"],(p,r,t)=>p*(1+r/100)**t,"A"],
+["📐 MATHS","Percentage","Part/Whole×100",["Part","Whole"],(a,b)=>a/b*100,"%"],
+["📐 MATHS","Mean","Sum/Number",["Sum","Number"],(a,b)=>a/b,"Mean"],
+["📐 MATHS","Slope","m=(y2-y1)/(x2-x1)",["x1","y1","x2","y2"],(a,b,c,d)=>(d-b)/(c-a),"m"],
+["🔬 SCIENCE","Speed","v=d/t",["Distance","Time"],(d,t)=>d/t,"v"],
+["🔬 SCIENCE","Force","F=ma",["Mass","Acceleration"],(m,a)=>m*a,"F"],
+["🔬 SCIENCE","Kinetic Energy","KE=½mv²",["Mass","Velocity"],(m,v)=>.5*m*v*v,"KE"],
+["🔬 SCIENCE","Potential Energy","PE=mgh",["Mass","Gravity","Height"],(m,g,h)=>m*g*h,"PE"],
+["🔬 SCIENCE","Density","ρ=m/V",["Mass","Volume"],(m,v)=>m/v,"ρ"],
+["🔬 SCIENCE","Pressure","p=F/A",["Force","Area"],(f,a)=>f/a,"p"],
+["🔬 SCIENCE","Ohm Voltage","V=IR",["Current","Resistance"],(i,r)=>i*r,"V"],
+["🔬 SCIENCE","Electrical Power","P=VI",["Voltage","Current"],(v,i)=>v*i,"P"],
+["🔬 SCIENCE","Wave Speed","v=fλ",["Frequency","Wavelength"],(f,l)=>f*l,"v"],
+["🔬 SCIENCE","BMI","kg/m²",["Weight kg","Height m"],(k,m)=>k/(m*m),"BMI"]];
+function drawFormulas(){let q=$('fSearch').value.toLowerCase(),last="";
+$('fList').innerHTML=F.map((f,i)=>[f,i]).filter(([f])=>(f[1]+f[2]).toLowerCase().includes(q)).map(([f,i])=>{
+let h=f[0]!=last?`<h3>${f[0]}</h3>`:"";last=f[0];
+return h+`<button class="formula" onclick="openF(${i})"><b>${f[1]}</b><br>${f[2]}</button>`}).join('')||"No formula found."}
+function openF(i){curF=F[i];$('fList').classList.add('hide');let s=$('fSolver');s.classList.remove('hide');
+s.innerHTML=`<h3>${curF[1]}</h3><p><b>${curF[2]}</b></p>`+curF[3].map((l,j)=>l+`<input id="fIn${j}" type="number" value="0">`).join('')+
+`<button class="big" onclick="calcF()">Calculate</button><h2 id="fOut"></h2><button class="big back" onclick="closeF()">← Back to Formulas</button>`;s.scrollIntoView()}
+function closeF(){$('fSolver').classList.add('hide');$('fList').classList.remove('hide')}
+function calcF(){let v=curF[3].map((_,j)=>+$('fIn'+j).value||0),r=curF[4](...v);
+$('fOut').textContent=curF[5]+" = "+(+r.toFixed(6));hist.unshift([curF[1],+r.toFixed(6)]);drawHist()}
+
+let GF=[["Linear y=2x+3","2*x+3"],["Quadratic y=x²","x^2"],["Cubic y=x³","x^3"],["Square Root y=√x","sqrt(x)"],["Reciprocal y=1/x","1/x"],["Absolute y=|x|","abs(x)"],["Sine y=sin x","sin(x)"],["Cosine y=cos x","cos(x)"],["Tangent y=tan x","tan(x)"],["Exponential y=eˣ","exp(x)"],["Log y=log x","log(x)"],["Constant y=5","5"]];
+$('gList').innerHTML=GF.map(g=>`<button onclick="$('gx').value='${g[1]}';graph()">${g[0]}</button>`).join('');
+function graph(){let c=$('cv').getContext('2d');c.clearRect(0,0,640,520);c.strokeStyle="#ddd";
+for(let i=0;i<=640;i+=32){c.beginPath();c.moveTo(i,0);c.lineTo(i,520);c.stroke()}
+for(let i=0;i<=520;i+=32){c.beginPath();c.moveTo(0,i);c.lineTo(640,i);c.stroke()}
+c.strokeStyle="#111";c.lineWidth=2;c.beginPath();c.moveTo(320,0);c.lineTo(320,520);c.moveTo(0,260);c.lineTo(640,260);c.stroke();
+let e=$('gx').value.replace(/\^/g,'**').replace(/(\d)x/g,'$1*x').replace(/sin/g,'Math.sin').replace(/cos/g,'Math.cos').replace(/tan/g,'Math.tan').replace(/sqrt/g,'Math.sqrt').replace(/abs/g,'Math.abs').replace(/exp/g,'Math.exp').replace(/log/g,'Math.log10');
+c.strokeStyle="#ce1126";c.lineWidth=3;c.beginPath();let st=false;
+for(let px=0;px<640;px++){let xv=(px-320)/32,yv;try{yv=eval(e.replace(/x/g,'('+xv+')'))}catch(err){yv=NaN}
+let py=260-yv*32;if(!isFinite(py)||py<-100||py>620){st=false;continue}if(!st){c.moveTo(px,py);st=true}else c.lineTo(px,py)}c.stroke()}
+
+function tools(){let b=+$('bill').value||0,p=+$('tipP').value||0,pe=Math.max(1,+$('people').value||1),t=b*p/100;
+$('tipOut').innerHTML=`Tip GH₵ ${t.toFixed(2)}<br>Total GH₵ ${(b+t).toFixed(2)}<br>Each GH₵ ${((b+t)/pe).toFixed(2)}`;
+let L=+$('loan').value||0,r=(+$('rate').value||0)/100/12,n=Math.max(1,+$('months').value||1);
+let pay=r?L*r/(1-(1+r)**-n):L/n;$('loanOut').innerHTML=`Monthly GH₵ ${pay.toFixed(2)}<br>Total GH₵ ${(pay*n).toFixed(2)}`;
+if($('dob').value){let d=new Date($('dob').value),now=new Date(),age=now.getFullYear()-d.getFullYear();
+if(now<new Date(now.getFullYear(),d.getMonth(),d.getDate()))age--;$('ageOut').textContent=age+" years old"}
+let kg=+$('kg').value,m=+$('m').value;if(kg&&m){let bmi=kg/(m*m);
+$('bmiOut').textContent="BMI "+bmi.toFixed(1)+" - "+(bmi<18.5?"Underweight":bmi<25?"Normal":bmi<30?"Overweight":"Obese")}}
+currency();unitConv();drawFormulas();tools();draw();
+</script></body></html>
