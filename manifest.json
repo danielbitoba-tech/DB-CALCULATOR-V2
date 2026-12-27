@@ -1,22 +1,22 @@
 {
-  "name": "DB CALCULATOR VERSION 2",
-  "short_name": "DB Calc",
-  "description": "Calculator made by Daniel Bitoba",
+  "name": "DB Calculator Version 2",
+  "short_name": "DB Calculator",
+  "description": "DB Calculator by Daniel Bitoba",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fff8e6",
-  "theme_color": "#006b3f",
+  "background_color": "#ffffff",
+  "theme_color": "#008000",
   "icons": [
     {
-      "src": "icon.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "icon.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
