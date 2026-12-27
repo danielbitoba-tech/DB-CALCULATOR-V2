@@ -71,3 +71,155 @@ footer .g{color:#007a1f}
 <div class="dots">● <span style="color:#ccc">● ●</span></div>
 <button onclick="nextTab()">»</button>
 </div>
+<div id="calcTab">
+<div class="grid">
+<button onclick="fn('sin')">sin</button>
+<button onclick="fn('cos')">cos</button>
+<button onclick="fn('tan')">tan</button>
+<button onclick="fn('sqrt')">√</button>
+<button onclick="fn('log')">log</button>
+<button onclick="fn('ln')">ln</button>
+<button onclick="add(Math.PI)">π</button>
+<button onclick="add(Math.E)">e</button>
+<button onclick="fn('sq')">x²</button>
+<button onclick="fn('cube')">x³</button>
+<button onclick="fn('inv')">1/x</button>
+<button onclick="fn('fact')">x!</button>
+<button onclick="add('(')">(</button>
+<button onclick="add(')')">)</button>
+<button onclick="percent()">%</button>
+<button onclick="neg()">±</button>
+
+<button class="red" onclick="clr()">C</button>
+<button class="black" onclick="back()">⌫</button>
+<button class="green" onclick="add('/')">÷</button>
+<button class="green" onclick="add('*')">×</button>
+
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button class="green" onclick="add('-')">−</button>
+
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button class="green tall" onclick="add('+')">+</button>
+
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button class="yellow tall" onclick="calc()">=</button>
+
+<button onclick="add('00')">00</button>
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+</div>
+</div>
+
+<div id="convTab" class="hide">
+<select id="convType" onchange="convert()">
+<option value="in-mm">Length: Inches → Millimetres</option>
+<option value="mm-in">Length: Millimetres → Inches</option>
+<option value="cm-in">Length: Centimetres → Inches</option>
+<option value="m-ft">Length: Metres → Feet</option>
+<option value="ft-m">Length: Feet → Metres</option>
+<option value="km-mi">Length: Kilometres → Miles</option>
+<option value="mi-km">Length: Miles → Kilometres</option>
+<option value="kg-lb">Mass: Kilograms → Pounds</option>
+<option value="lb-kg">Mass: Pounds → Kilograms</option>
+<option value="g-oz">Mass: Grams → Ounces</option>
+<option value="c-f">Temperature: Celsius → Fahrenheit</option>
+<option value="f-c">Temperature: Fahrenheit → Celsius</option>
+<option value="c-k">Temperature: Celsius → Kelvin</option>
+<option value="l-gal">Volume: Litres → Gallons</option>
+<option value="gal-l">Volume: Gallons → Litres</option>
+<option value="ml-l">Volume: Millilitres → Litres</option>
+<option value="mb-gb">Data: MB → GB</option>
+<option value="gb-mb">Data: GB → MB</option>
+<option value="gb-tb">Data: GB → TB</option>
+<option value="kmh-mph">Speed: km/h → mph</option>
+<option value="mph-kmh">Speed: mph → km/h</option>
+<option value="hr-min">Time: Hours → Minutes</option>
+<option value="day-hr">Time: Days → Hours</option>
+<option value="m2-ft2">Area: m² → ft²</option>
+<option value="acre-m2">Area: Acres → m²</option>
+</select>
+<input class="conv" id="convIn" type="number" value="1" oninput="convert()">
+<button class="big" onclick="swapConv()">⇄ SWAP</button>
+<div class="out" id="convOut"></div>
+</div>
+
+<div id="tipTab" class="hide">
+<input class="conv" id="bill" type="number" placeholder="Bill GH₵" oninput="tipCalc()">
+<input class="conv" id="tipPct" type="number" value="10" placeholder="Tip %" oninput="tipCalc()">
+<input class="conv" id="taxPct" type="number" value="0" placeholder="Tax %" oninput="tipCalc()">
+<input class="conv" id="discount" type="number" value="0" placeholder="Discount %" oninput="tipCalc()">
+<input class="conv" id="people" type="number" value="1" placeholder="Split people" oninput="tipCalc()">
+<div class="out" id="tipOut"></div>
+</div>
+
+<div id="formTab" class="hide">
+<div class="item"><b>⭕ Circle</b><br>Area = πr², Circumference = 2πr
+<input class="conv" id="radius" type="number" placeholder="Radius" oninput="formCalc()"></div>
+
+<div class="item"><b>🔺 Triangle</b><br>Area = ½ × base × height
+<input class="conv" id="base" type="number" placeholder="Base" oninput="formCalc()">
+<input class="conv" id="height" type="number" placeholder="Height" oninput="formCalc()"></div>
+
+<div class="item"><b>⬛ Rectangle</b><br>Area = length × width
+<input class="conv" id="length" type="number" placeholder="Length" oninput="formCalc()">
+<input class="conv" id="width" type="number" placeholder="Width" oninput="formCalc()"></div>
+
+<div class="item"><b>📐 Pythagoras</b><br>c = √(a² + b²)
+<input class="conv" id="sideA" type="number" placeholder="Side a" oninput="formCalc()">
+<input class="conv" id="sideB" type="number" placeholder="Side b" oninput="formCalc()"></div>
+
+<div class="item"><b>🏦 Simple Interest</b><br>I = P×R×T÷100
+<input class="conv" id="principal" type="number" placeholder="Principal GH₵" oninput="formCalc()">
+<input class="conv" id="rate" type="number" placeholder="Rate %" oninput="formCalc()">
+<input class="conv" id="years" type="number" placeholder="Years" oninput="formCalc()"></div>
+
+<div class="item"><b>⚖️ BMI</b><br>BMI = kg ÷ m²
+<input class="conv" id="weightKg" type="number" placeholder="Weight kg" oninput="formCalc()">
+<input class="conv" id="heightM" type="number" placeholder="Height m e.g. 1.70" oninput="formCalc()"></div>
+
+<div class="item"><b>🏃 Speed</b><br>Speed = Distance ÷ Time
+<input class="conv" id="distance" type="number" placeholder="Distance km" oninput="formCalc()">
+<input class="conv" id="timeHr" type="number" placeholder="Time hours" oninput="formCalc()"></div>
+
+<div class="item"><b>% Percentage</b>
+<input class="conv" id="pctNum" type="number" placeholder="Percent %" oninput="formCalc()">
+<input class="conv" id="pctOf" type="number" placeholder="Of number" oninput="formCalc()"></div>
+
+<div class="out" id="formOut"></div>
+</div>
+
+<div id="graphTab" class="hide">
+<select id="graphType" onchange="graphCalc()">
+<option value="sq">y = x²</option>
+<option value="cube">y = x³</option>
+<option value="sin">y = sin(x)</option>
+<option value="cos">y = cos(x)</option>
+<option value="tan">y = tan(x)</option>
+<option value="linear">y = 2x + 1</option>
+<option value="sqrt">y = √x</option>
+</select>
+<input class="conv" id="gx" type="number" value="3" placeholder="x value" oninput="graphCalc()">
+<canvas id="canvas" width="360" height="260" style="width:100%;border:2px solid #009900;border-radius:14px"></canvas>
+<div class="out" id="graphOut"></div>
+</div>
+
+<div id="histTab" class="hide">
+<input class="conv" id="histSearch" placeholder="🔍 Search history" oninput="showHist()">
+<button class="big" onclick="copyHist()">📋 COPY HISTORY</button>
+<button class="big" onclick="clearHist()">🗑️ CLEAR HISTORY</button>
+<div id="histList"></div>
+</div>
+
+<footer>MADE BY<br><b>DANIEL <span class="g">BITOBA</span></b></footer>
+<div class="line">★</div>
+</div>
