@@ -1,4 +1,4 @@
-const CACHE = 'db-calculator-v21';
+const CACHE = 'db-calculator-v22';
 
 const FILES = [
   './',
