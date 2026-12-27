@@ -1,13 +1,13 @@
 {
   "name": "DB Calculator Version 2",
   "short_name": "DB Calculator",
-  "description": "DB Calculator by Daniel Bitoba",
+  "description": "DB Calculator Version 2 by Daniel Bitoba",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
-  "theme_color": "#008000",
+  "theme_color": "#007a1f",
   "icons": [
     {
       "src": "icon-192.png",
