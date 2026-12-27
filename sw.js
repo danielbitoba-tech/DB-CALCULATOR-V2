@@ -1,48 +1,42 @@
-const CACHE_NAME = "db-calculator-v2";
+const CACHE = "db-calculator-v2";
 
-const FILES_TO_CACHE = [
+const FILES = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icon.png"
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
-self.addEventListener("install", function(event) {
+self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(function(cache) {
-      return cache.addAll(FILES_TO_CACHE);
-    })
+    caches.open(CACHE).then(cache => cache.addAll(FILES))
   );
   self.skipWaiting();
 });
 
-self.addEventListener("activate", function(event) {
+self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(function(keys) {
-      return Promise.all(
-        keys.map(function(key) {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-        })
-      );
-    })
+    caches.keys().then(keys =>
+      Promise.all(
+        keys.filter(key => key !== CACHE)
+            .map(key => caches.delete(key))
+      )
+    )
   );
   self.clients.claim();
 });
 
-self.addEventListener("fetch", function(event) {
+self.addEventListener("fetch", event => {
   event.respondWith(
     fetch(event.request)
-      .then(function(response) {
+      .then(response => {
         const copy = response.clone();
-        caches.open(CACHE_NAME).then(function(cache) {
+        caches.open(CACHE).then(cache => {
           cache.put(event.request, copy);
         });
         return response;
       })
-      .catch(function() {
-        return caches.match(event.request);
-      })
+      .catch(() => caches.match(event.request))
   );
 });
