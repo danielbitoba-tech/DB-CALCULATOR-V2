@@ -1,4 +1,4 @@
-const CACHE = 'db-calculator-v20';
+const CACHE = 'db-calculator-v21';
 
 const FILES = [
   './',
@@ -9,10 +9,10 @@ const FILES = [
 ];
 
 self.addEventListener('install', e => {
+  self.skipWaiting();
   e.waitUntil(
     caches.open(CACHE).then(c => c.addAll(FILES))
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', e => {
@@ -26,10 +26,6 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   e.respondWith(
-    fetch(e.request).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy));
-      return res;
-    }).catch(() => caches.match(e.request))
+    fetch(e.request).catch(() => caches.match(e.request))
   );
 });
