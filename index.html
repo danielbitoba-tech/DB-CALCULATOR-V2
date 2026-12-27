@@ -223,3 +223,47 @@ footer .g{color:#007a1f}
 <footer>MADE BY<br><b>DANIEL <span class="g">BITOBA</span></b></footer>
 <div class="line">★</div>
 </div>
+<script>
+let d=document.getElementById('display');
+let expr=document.getElementById('expr');
+let hist=JSON.parse(localStorage.getItem('dbHist')||'[]');
+let tabs=['calc','conv','tip','form','graph','hist'];
+let curTab=0;
+
+function tab(name,btn){
+tabs.forEach(t=>document.getElementById(t+'Tab').classList.add('hide'));
+document.getElementById(name+'Tab').classList.remove('hide');
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
+if(btn)btn.classList.add('on');
+curTab=tabs.indexOf(name);
+if(name=='conv')convert();
+if(name=='tip')tipCalc();
+if(name=='form')formCalc();
+if(name=='graph')graphCalc();
+if(name=='hist')showHist();
+}
+function nextTab(){curTab=(curTab+1)%tabs.length;tab(tabs[curTab],document.querySelectorAll('.tabs button')[curTab])}
+function prevTab(){curTab=(curTab-1+tabs.length)%tabs.length;tab(tabs[curTab],document.querySelectorAll('.tabs button')[curTab])}
+
+function add(v){
+if(d.value=='0'&&v!='.')d.value='';
+d.value+=v;
+}
+function clr(){d.value='0';expr.textContent=''}
+function back(){d.value=d.value.slice(0,-1)||'0'}
+function neg(){d.value=String(-parseFloat(d.value||0))}
+function percent(){d.value=String(parseFloat(d.value||0)/100)}
+
+function fn(type){
+let x=parseFloat(d.value||0),r=0;
+if(type=='sin')r=Math.sin(x*Math.PI/180);
+if(type=='cos')r=Math.cos(x*Math.PI/180);
+if(type=='tan')r=Math.tan(x*Math.PI/180);
+if(type=='sqrt')r=Math.sqrt(x);
+if(type=='log')r=Math.log10(x);
+if(type=='ln')r=Math.log(x);
+if(type=='sq')r=x*x;
+if(type=='cube')r=x*x*x;
+if(type=='inv')r=1/x;
+if(type=='fact'){r=1;for(let i=2;i<=x;i++)r*=i}
+expr.textContent=type+'('+x
