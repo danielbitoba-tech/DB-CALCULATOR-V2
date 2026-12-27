@@ -1,0 +1,86 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DB CALCULATOR V3</title><meta name="theme-color" content="#006b3f">
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#fff8e6;padding:6px}
+.wrap{max-width:430px;margin:auto;border:2px solid #006b3f;border-radius:16px;padding:8px;background:#fff}
+.head{display:flex;gap:8px;align-items:center}.flag{font-size:32px}h2{margin:0}
+.v{background:#ce1126;color:#fff;padding:2px 10px;border-radius:20px;font-weight:bold;font-size:13px}
+.stripe{height:5px;background:linear-gradient(90deg,#ce1126 33%,#fcd116 33% 66%,#006b3f 66%);margin:6px 0;border-radius:5px}
+#box{background:#003d24;color:#fff;border-radius:12px;padding:14px;text-align:right;font-size:32px;min-height:60px;word-break:break-all}
+#ans{font-size:16px;color:#fcd116;min-height:20px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:6px 0}
+button{cursor:pointer}.tabs button,.menu button{padding:9px 4px;border:1px solid #ccc;border-radius:20px;font-weight:bold;background:#eee}
+.on{background:#111!important;color:#fff!important}.hide{display:none!important}
+.card{border:1px solid #ddd;border-radius:12px;padding:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:5px}
+.grid button{padding:14px 0;font-size:20px;border:1px solid #ccc;border-radius:10px;background:#f1f1f1;font-weight:bold}
+.fx{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.fx button{padding:9px 0;border:0;border-radius:9px;background:#e8f5ee;font-weight:bold}
+.red{background:#ce1126!important;color:#fff}.op{background:#006b3f!important;color:#fff}.eq{background:#fcd116!important}
+input,select{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;font-size:16px;margin:4px 0}
+.big{width:100%;padding:14px;border:0;border-radius:12px;background:#006b3f;color:#fff;font-weight:bold;font-size:17px;margin:8px 0;display:block}
+.back{background:#fcd116;color:#111}.formula{width:100%;text-align:left;padding:10px;margin:5px 0;border:0;border-radius:10px;background:#f2f2f2;display:block}
+#fSolver{background:#e8f5ee;border:2px solid #006b3f;border-radius:12px;padding:12px}
+.row{display:flex;gap:8px}.row>*{flex:1}canvas{width:100%;background:#fff;border:1px solid #ddd;border-radius:12px}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ggrid button{padding:10px;border:0;border-radius:10px;font-weight:bold;background:#fff3cd}
+footer{text-align:center;font-weight:bold;padding:8px}.out{font-size:20px;font-weight:bold;color:#006b3f}
+</style></head><body><div class="wrap">
+<div class="head"><div class="flag">🇬🇭</div><div><h2>DB CALCULATOR</h2><span class="v">VERSION 3</span></div></div>
+<div class="stripe"></div><div id="box"><div id="ans"></div><div id="input">0</div></div>
+<div class="tabs">
+<button id="t1" class="on" onclick="show(1)">🧮 Calc</button><button id="t2" onclick="show(2)">⇄ Convert</button><button id="t3" onclick="show(3)">📐 Formulas</button>
+<button id="t4" onclick="show(4)">📈 Graph</button><button id="t5" onclick="show(5)">🛠 Tools</button><button id="t6" onclick="show(6)">🕘 History</button></div>
+
+<div id="p1" class="card">
+<div class="fx" id="fx"></div><div class="grid" id="keys"></div></div>
+
+<div id="p2" class="card hide">
+<h3>💱 Currency</h3><input id="amt" type="number" value="100" oninput="currency()">
+<select id="fromCur" onchange="currency()"></select><button class="big back" onclick="swapCur()">⇅ Swap</button>
+<select id="toCur" onchange="currency()"></select><p class="out" id="curOut"></p>
+<h3>📏 Units</h3><select id="unit" onchange="unitConv()"></select>
+<input id="uval" type="number" value="1" oninput="unitConv()"><p class="out" id="ures"></p></div>
+
+<div id="p3" class="card hide">
+<input id="fSearch" placeholder="🔍 Search formula..." oninput="drawFormulas()">
+<div id="fSolver" class="hide"></div><div id="fList"></div></div>
+
+<div id="p4" class="card hide">
+<div class="row"><input id="gx" value="x^2"><button class="big" style="margin:4px 0" onclick="graph()">Draw</button></div>
+<canvas id="cv" width="640" height="520"></canvas><h3>Tap graph type</h3><div class="ggrid" id="gList"></div></div>
+
+<div id="p5" class="card hide">
+<h3>% Tip Calculator</h3><p>Bill GH₵</p><input id="bill" type="number" value="100" oninput="tools()">
+<div class="row"><div><p>Tip %</p><input id="tipP" type="number" value="10" oninput="tools()"></div>
+<div><p>People</p><input id="people" type="number" value="2" oninput="tools()"></div></div><p class="out" id="tipOut"></p>
+<h3>🏦 Loan Calculator</h3><p>Amount GH₵</p><input id="loan" type="number" value="1000" oninput="tools()">
+<div class="row"><div><p>Interest % / year</p><input id="rate" type="number" value="10" oninput="tools()"></div>
+<div><p>Months</p><input id="months" type="number" value="12" oninput="tools()"></div></div><p class="out" id="loanOut"></p>
+<h3>🎂 Age Calculator</h3><input id="dob" type="date" onchange="tools()"><p class="out" id="ageOut"></p>
+<h3>⚖ BMI</h3><div class="row"><input id="kg" type="number" placeholder="Weight kg" oninput="tools()"><input id="m" type="number" step="0.01" placeholder="Height m" oninput="tools()"></div><p class="out" id="bmiOut"></p>
+</div>
+
+<div id="p6" class="card hide"><div id="histList">No calculation yet.</div>
+<button class="big" style="background:#ce1126" onclick="hist=[];drawHist()">Clear History</button></div>
+
+<div class="stripe"></div><footer>MADE BY DANIEL BITOBA 🇬🇭</footer>
+<a href="https://wa.me/233553066672?text=I%20want%20advertise%20on%20DB%20Calculator" style="display:block;background:#006b3f;color:#fff;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold">📢 Advertise Your Business Here<br>Tap to WhatsApp Me</a>
+</div>
+<script>
+let exp="",hist=[],deg=true,curF=null;
+const $=id=>document.getElementById(id);
+function show(n){for(let i=1;i<=6;i++){$('p'+i).classList.toggle('hide',i!=n);$('t'+i).classList.toggle('on',i==n)}if(n==4)graph()}
+function draw(){$('input').textContent=(exp||"0").replace(/\*/g,"×").replace(/\//g,"÷")}
+function add(v){exp+=v;draw();preview()}
+function fact(n){return n<=1?1:n*fact(n-1)}
+function evaluate(e){e=e.replace(/(\d+)!/g,'fact($1)').replace(/π/g,'Math.PI').replace(/\be\b/g,'Math.E').replace(/\^/g,'**').replace(/√\(/g,'Math.sqrt(').replace(/∛\(/g,'Math.cbrt(')
+.replace(/asin\(/g,'ASIN(').replace(/acos\(/g,'ACOS(').replace(/atan\(/g,'ATAN(')
+.replace(/sin\(/g,deg?'Math.sin(Math.PI/180*':'Math.sin(').replace(/cos\(/g,deg?'Math.cos(Math.PI/180*':'Math.cos(').replace(/tan\(/g,deg?'Math.tan(Math.PI/180*':'Math.tan(')
+.replace(/ASIN\(/g,deg?'(180/Math.PI*Math.asin(':'Math.asin(').replace(/ACOS\(/g,deg?'(180/Math.PI*Math.acos(':'Math.acos(').replace(/ATAN\(/g,deg?'(180/Math.PI*Math.atan(':'Math.atan(')
+.replace(/log\(/g,'Math.log10(').replace(/ln\(/g,'Math.log(').replace(/abs\(/g,'Math.abs(');return +eval(e).toFixed(10)}
+function preview(){try{$('ans').textContent=exp?"= "+evaluate(exp):""}catch(e){$('ans').textContent=""}}
+function calc(){try{let r=evaluate(exp);hist.unshift([exp,r]);exp=""+r;draw();$('ans').textContent="";drawHist()}catch(e){$('input').textContent="Error"}}
+function drawHist(){$('histList').innerHTML=hist.length?hist.map((h,i)=>`<button class="formula" onclick="exp='${h[1]}';show(1);draw()">${h[0]} = <b>${h[1]}</b></button>`).join(''):"No calculation yet."}
+let fxBtns=[["sin","sin("],["cos","cos("],["tan","tan("],["sin⁻¹","asin("],["cos⁻¹","acos("],["tan⁻¹","atan("],["log","log("],["ln","ln("],["√","√("],["∛","∛("],["π","π"],["e","e"],["x²","^2"],["x³","^3"],["xʸ","^"],["1/x","1/("],["|x|","abs("],["!","!"],["(","("],[")",")"],["DEG","DEG"],["RAD","RAD"],["Ans","ANS"],["%","/100"]];
+$('fx').innerHTML=fxBtns.map(b=>`<button onclick="fxClick('${b[1]}')">${b[0]}</button>`).join('');
+function fxClick(v){if(v=="DEG"){deg=true;$('ans').textContent="DEG"}else if(v=="RAD"){deg=false;$('ans').textContent="RAD"}else if(v=="ANS"){add(hist[0]?hist[0][1]:"0")}else add(v)}
+let keys=[["C","red","exp
