@@ -4,6 +4,12 @@
 <title>DB Calculator Version 2</title>
 <link rel="manifest" href="manifest.json">
 <style>
+  html,body{height:100dvh;overflow:hidden;margin:0}
+*{box-sizing:border-box}
+body{display:flex;flex-direction:column}
+#app,.app,.container,.calculator{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.keypad,.keys,.buttons,.grid{flex:1;min-height:0;grid-auto-rows:1fr}
+button{min-height:0;padding:5px 2px}
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#fff;padding:4px}
 .box{max-width:440px;margin:auto;background:#fff;border:5px solid #090;border-radius:24px;padding:8px}
 .head{display:flex;align-items:center;gap:7px}.flag{font-size:32px}.db{font-size:40px;font-weight:900;color:#007a1f}
