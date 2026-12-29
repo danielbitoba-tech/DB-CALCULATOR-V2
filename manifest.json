@@ -1,15 +1,29 @@
-{
-  "name": "DB Calculator Version 2",
-  "short_name": "DB Calculator",
-  "id": "./",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#009900",
-  "theme_color": "#009900",
-  "icons": [
-    {"src": "icon.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
-  ]
-}
+const CACHE = 'db-calculator-v25';
+const FILES = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon.png'
+];
+
+self.addEventListener('install', e => {
+  self.skipWaiting();
+  e.waitUntil(
+    caches.open(CACHE).then(c => c.addAll(FILES))
+  );
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', e => {
+  e.respondWith(
+    fetch(e.request).catch(() => caches.match(e.request))
+  );
+});
