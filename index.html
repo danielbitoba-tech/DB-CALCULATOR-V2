@@ -337,4 +337,24 @@ g.fillText('('+x+', '+Math.round(y*100)/100+')',Math.min(px+10,285),Math.max(py-
 convert();tipCalc();formCalc();graphCalc();showHist();fracCalc();extraCalc();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
-</style></body></html>
+</style><style>
+*{box-sizing:border-box!important}
+html,body{height:100dvh!important;margin:0!important;overflow:hidden!important;background:#d6e9f8!important}
+body>div{height:100dvh!important;display:flex!important;flex-direction:column!important;background:#d6e9f8!important;padding:6px!important}
+div,p,footer{background:#d6e9f8!important}
+p,footer{color:#111!important;text-align:center!important;margin:0!important;padding:5px!important}
+button{height:100%!important;min-height:48px!important;padding:2px!important;font-size:16px!important;font-weight:bold!important;border-radius:10px!important;background:#fff!important;color:#111!important;border:1px solid #b9d2e8!important}
+[class*="grid"],[class*="key"],[class*="button"],[class*="calc"],[class*="tab"]{flex:1 1 auto!important;min-height:0!important;gap:5px!important;padding:3px!important;background:#d6e9f8!important}
+#display,.display,[id*="display"],[class*="display"]{flex:0 0 62px!important;height:62px!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;background:#fff!important;color:#111!important;border:2px solid #94b8d4!important;border-radius:6px!important;font-size:30px!important;padding:10px!important;margin:4px!important}
+</style>
+<script>
+document.querySelectorAll('button').forEach(b=>{
+ let t=b.textContent.trim();
+ if(t=='<<'||t=='>>')b.style.visibility='hidden';
+ if(t=='Calc'){b.style.background='#16a34a';b.style.color='#fff'}
+ if(t=='C'){b.style.background='#e53935';b.style.color='#fff'}
+ if(t=='⌫'){b.style.background='#222';b.style.color='#fff'}
+ if(['÷','×','-','+','%','√','x²','1/x','±'].includes(t)){b.style.background='#43a047';b.style.color='#fff'}
+ if(t=='='){b.style.background='#f9a825';b.style.color='#111'}
+});
+</script></body></html>
